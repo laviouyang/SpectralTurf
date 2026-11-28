@@ -104,7 +104,7 @@ export default function App() {
   const [askField, setAskField] = useState('');
   const myFields = useMemo(() => distinctFields(history), [history]);
   const savedField = (value) => myFields.find((f) => String(f.id) === value) || null;
-  const pickedName = (value) => (value === 'map' ? 'Field on the map' : savedField(value)?.name || 'Unnamed field');
+  const pickedName = (value) => (value === 'map' ? 'Field on the Map' : savedField(value)?.name || 'Unnamed Field');
 
   // Version 2: pop-ups ("replace the saved field?" and "outside Colorado") and the last saved name.
   const [replaceAsk, setReplaceAsk] = useState(null); // {name, ids} or null
@@ -294,7 +294,7 @@ export default function App() {
         title={title}
         action={(
           <button type="button" onClick={() => navigate('/login')}>
-            Log in or create an account
+            Log In or Create an Account
           </button>
         )}
       >
@@ -323,7 +323,7 @@ export default function App() {
           // Version 2: logging in happens on the separate /login page, not inside the app.
           <Link to="/login" className="account-login">
             <Icon name="user" size={18} />
-            <span className="account-label">Log in</span>
+            <span className="account-label">Log In</span>
           </Link>
         ) : (
         <AccountMenu user={user} open={accountOpen} onOpenChange={setAccountOpen}>
@@ -366,11 +366,11 @@ export default function App() {
 
         {replaceAsk && (
           <Modal
-            title="Replace the saved field?"
+            title="Replace the Saved Field?"
             onClose={() => setReplaceAsk(null)}
             buttons={[
               {
-                label: 'Replace it',
+                label: 'Replace It',
                 onClick: () => {
                   const ids = replaceAsk.ids;
                   setReplaceAsk(null);
@@ -394,7 +394,7 @@ export default function App() {
           <Modal
             title="Outside Colorado"
             onClose={() => setRegionWarning(false)}
-            buttons={[{ label: 'I understand', onClick: () => setRegionWarning(false) }]}
+            buttons={[{ label: 'I Understand', onClick: () => setRegionWarning(false) }]}
           >
             <p>{OUTSIDE_COLORADO_MESSAGE}</p>
           </Modal>
@@ -460,20 +460,20 @@ export default function App() {
                 />
               </div>
               {!polygon ? (
-                <EmptyState icon="draw" title="Draw a field to get started">
+                <EmptyState icon="draw" title="Draw a Field to Get Started">
                   <ol className="steps">
                     <li>Search for a park, school, or address in the search box above.</li>
                     <li>Click the <strong>polygon +</strong> or <strong>rectangle +</strong> tool on the map, then click around the grass. Click the first point again to finish.</li>
-                    <li>Several grass areas with walkways between them? <strong>Draw another shape</strong> for each one. All your shapes together are one field (overlapping shapes are joined).</li>
+                    <li>Several grass areas with walkways between them? <strong>Draw Another Shape</strong> for each one. All your shapes together are one field (overlapping shapes are joined).</li>
                     <li>Include <strong>only turf</strong>. Leave out pavement and buildings around the field.</li>
                     <li>Dirt infields, tracks, or paths <strong>inside</strong> the field? Cut them out afterwards with the <strong>✂ buttons</strong> on the map.</li>
                   </ol>
-                  <p className="muted">Want an earlier field? Open <strong>My Fields</strong> and press Show on map.</p>
+                  <p className="muted">Want an earlier field? Open <strong>My Fields</strong> and press Show on Map.</p>
                 </EmptyState>
               ) : (
                 <Panel
                   id="v2-field"
-                  title="Your field"
+                  title="Your Field"
                   defaultOpen
                   openWhen={polygon}
                   status={check ? (check.ok ? `${Math.round(check.facts.areaM2).toLocaleString()} m²` : '⚠ needs a fix') : null}
@@ -511,7 +511,7 @@ export default function App() {
                           <p className="notice notice-warn">⚠ {REGION_DATA.not_validated_note}</p>
                         )}
                         <label className="field-name">
-                          Wrong region? Change it
+                          Wrong Region? Change It
                           <select
                             value={regionChoice ?? ''}
                             onChange={(e) => setRegionChoice(e.target.value ? Number(e.target.value) : null)}
@@ -538,7 +538,7 @@ export default function App() {
                       {editing ? (
                         <p className="notice notice-info">
                           Editing: drag the white squares on the map to move corners. The numbers above
-                          update when you click <strong>Save shape</strong>.
+                          update when you click <strong>Save Shape</strong>.
                         </p>
                       ) : check.ok ? (
                         <p className="ok">✓ This area can be analyzed.</p>
@@ -553,21 +553,21 @@ export default function App() {
                       <div className="button-row">
                         {editing ? (
                           <button type="button" onClick={() => setEditing(false)}>
-                            Save shape
+                            Save Shape
                           </button>
                         ) : (
                           <button type="button" className="secondary" onClick={() => setEditing(true)}>
-                            Edit shape
+                            Edit Shape
                           </button>
                         )}
                         <button type="button" className="secondary" onClick={clearArea}>
-                          Clear area
+                          Clear Area
                         </button>
                       </div>
 
                       <div className="exclude-box">
                         <p>
-                          <strong>Leave out non-turf parts</strong>
+                          <strong>Leave Out Non-Turf Parts</strong>
                           <br />
                           <span className="muted">
                             Inside your outline, cover anything that is not supposed to be grass (dirt
@@ -582,7 +582,7 @@ export default function App() {
                             disabled={editing}
                             onClick={() => setExcludeRequest({ kind: 'polygon' })}
                           >
-                            Exclude a polygon
+                            Exclude a Polygon
                           </button>
                           <button
                             type="button"
@@ -590,7 +590,7 @@ export default function App() {
                             disabled={editing}
                             onClick={() => setExcludeRequest({ kind: 'rectangle' })}
                           >
-                            Exclude a rectangle
+                            Exclude a Rectangle
                           </button>
                         </div>
                         {exclusions.length > 0 && (
@@ -598,7 +598,7 @@ export default function App() {
                             Excluded: {exclusions.length} area{exclusions.length > 1 ? 's' : ''}, about{' '}
                             {Math.round(excludedM2).toLocaleString()} m².{' '}
                             <button type="button" className="link-button" onClick={() => handleExclusionsChange([])}>
-                              Remove exclusions
+                              Remove Exclusions
                             </button>
                           </p>
                         )}
@@ -616,7 +616,7 @@ export default function App() {
 
               <Panel
                 id="v2-analysis"
-                title="Satellite analysis"
+                title="Satellite Analysis"
                 defaultOpen
                 openWhen={result}
                 status={loading ? 'analyzing…' : result ? `image ${result.observation?.date}` : null}
@@ -646,12 +646,12 @@ export default function App() {
                 {/* Optional: save the field (outline + excluded areas + name) to My Fields. */}
                 <div className="save-box">
                   <p className="save-title">
-                    <strong>Save this field</strong> <span className="muted">(optional)</span>
+                    <strong>Save This Field</strong> <span className="muted">(Optional)</span>
                   </p>
                   {user ? (
                     <>
                       <label className="field-name">
-                        Field name
+                        Field Name
                         <input
                           value={fieldName}
                           maxLength={80}
@@ -677,7 +677,7 @@ export default function App() {
                     </>
                   ) : (
                     <p className="muted">
-                      <Link to="/login">Log in</Link> to save fields to My Fields.
+                      <Link to="/login">Log In</Link> to save fields to My Fields.
                     </p>
                   )}
                 </div>
@@ -686,7 +686,7 @@ export default function App() {
                 )}
                 {error && (
                   <p className="problems-box">
-                    <strong>Analysis failed.</strong> {error}
+                    <strong>Analysis Failed.</strong> {error}
                   </p>
                 )}
               </Panel>
@@ -702,11 +702,11 @@ export default function App() {
                     openTab('aicheck');
                   }}
                 >
-                  <Icon name="chart" size={18} /> See the AI Weather Check for this field
+                  <Icon name="chart" size={18} /> See the AI Weather Check for This Field
                 </button>
               )}
 
-              <Panel id="v2-goodtoknow" title="Good to know" className="limits">
+              <Panel id="v2-goodtoknow" title="Good to Know" className="limits">
                 <p>
                   Sentinel-2 pixels are 10 m wide (20 m for moisture), so small dry patches may not show up,
                   and pixels at the edges can mix grass with dirt or pavement. The background photo is only
@@ -720,10 +720,10 @@ export default function App() {
               {!user ? (
                 <EmptyState
                   icon="list"
-                  title="Save fields to rank them"
+                  title="Save Fields to Rank Them"
                   action={(
                     <button type="button" onClick={() => navigate('/login')}>
-                      Log in or create an account
+                      Log In or Create an Account
                     </button>
                   )}
                 >
@@ -734,10 +734,10 @@ export default function App() {
                 </EmptyState>
               ) : (
                 <>
-                  <Panel id="v2-ranking" title="AI priority ranking" defaultOpen>
+                  <Panel id="v2-ranking" title="AI Priority Ranking" defaultOpen>
                     <MyFields user={user} onShow={handleShowSaved} />
                   </Panel>
-                  <Panel id="v2-saved" title="Saved fields" defaultOpen status={`${history.length}`}>
+                  <Panel id="v2-saved" title="Saved Fields" defaultOpen status={`${history.length}`}>
                     <SavedAnalyses
                       history={history}
                       historyError={historyError}
@@ -771,7 +771,7 @@ export default function App() {
                           defaultAsOf={end}
                         />
                       ) : (
-                        <EmptyState icon="chart" title="Analyze a field first">
+                        <EmptyState icon="chart" title="Analyze a Field First">
                           <p>
                             After an analysis, the AI compares the newest clear image with what it expected
                             from recent weather. Or pick one of your saved fields above.
@@ -787,7 +787,7 @@ export default function App() {
                       />
                     )}
                   </Panel>
-                  <Panel id="v2-whatif" title="What if? — AI weather scenario" defaultOpen>
+                  <Panel id="v2-whatif" title="What-If Simulator" defaultOpen>
                     <FieldPicker
                       label="Field for the scenario"
                       value={whatIfField}
@@ -814,10 +814,10 @@ export default function App() {
               {!user ? loginNeeded('chat', 'Log in to use AI Diagnosis') : (
                 <>
                 {/* Stage 11 (2026-11-26): photo classifier - "looks most like" (preliminary) */}
-                <Panel id="v2-photocheck" title="Check a photo — AI photo check" defaultOpen>
+                <Panel id="v2-photocheck" title="Photo AI Check" defaultOpen>
                   <PhotoCheck />
                 </Panel>
-                <Panel id="v2-ask" title="Ask SpectralTurf AI — agent" defaultOpen>
+                <Panel id="v2-ask" title="Ask SpectralTurf AI — Agent" defaultOpen>
                   <FieldPicker
                     label="First, pick the field your questions are about"
                     value={askReady ? askField : ''}

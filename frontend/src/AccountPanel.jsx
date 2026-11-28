@@ -10,10 +10,10 @@ import { logIn, signUp } from './api.js';
 
 // Short words for the saved inspection result.
 const STATUS_TEXT = {
-  whole_field: 'Most of field flagged',
-  some_areas: 'Some areas flagged',
-  no_area_stands_out: 'No area stands out',
-  insufficient_evidence: 'Insufficient evidence',
+  whole_field: 'Most of Field Flagged',
+  some_areas: 'Some Areas Flagged',
+  no_area_stands_out: 'No Area Stands Out',
+  insufficient_evidence: 'Insufficient Evidence',
 };
 
 // Exported in Version 2 so the separate log-in page (LoginPage.jsx) can use the same form.
@@ -73,7 +73,7 @@ export function LoginForm({ onUserChange }) {
       )}
       <div className="button-row">
         <button type="submit" disabled={busy}>
-          {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
+          {busy ? 'Please wait…' : mode === 'login' ? 'Log In' : 'Create Account'}
         </button>
         <button
           type="button"
@@ -101,7 +101,7 @@ function HistoryItem({ item, onShow, onDelete }) {
         <span className="muted">Saved field · not analyzed yet (press Show on map, then Analyze)</span>
         <div className="button-row">
           <button type="button" className="secondary" onClick={() => onShow(item)}>
-            Show on map
+            Show on Map
           </button>
           <button type="button" className="link-button" onClick={() => onDelete(item)}>
             Delete
@@ -112,7 +112,7 @@ function HistoryItem({ item, onShow, onDelete }) {
   }
   const stats = s.status === 'ok'
     ? `NDVI ${s.ndvi_median ?? '–'} · NDMI ${s.ndmi_median ?? '–'}`
-    : 'Not enough clear pixels';
+    : 'Not Enough Clear Pixels';
   return (
     <li className="history-item">
       <strong>{item.name}</strong>
@@ -122,7 +122,7 @@ function HistoryItem({ item, onShow, onDelete }) {
       <span className="muted">{stats} (field medians)</span>
       <div className="button-row">
         <button type="button" className="secondary" onClick={() => onShow(item)}>
-          Show on map
+          Show on Map
         </button>
         <button type="button" className="link-button" onClick={() => onDelete(item)}>
           Delete
@@ -140,7 +140,7 @@ export default function AccountPanel({ user, onUserChange, onLogOut, history, hi
       <p>
         Logged in as <strong>{user.username}</strong>.{' '}
         <button type="button" className="link-button" onClick={onLogOut}>
-          Log out
+          Log Out
         </button>
       </p>
       <p className="muted">Fields you save with “Save to My Fields” are listed here.</p>
@@ -149,7 +149,7 @@ export default function AccountPanel({ user, onUserChange, onLogOut, history, hi
         <p className="muted">No saved analyses yet.</p>
       ) : (
         <details open={history.length <= 5}>
-          <summary>My saved analyses ({history.length})</summary>
+          <summary>My Saved Analyses ({history.length})</summary>
           <ul className="history-list">
             {history.map((item) => (
               <HistoryItem key={item.id} item={item} onShow={onShow} onDelete={onDelete} />

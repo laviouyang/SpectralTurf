@@ -43,21 +43,22 @@ export function SiteNav() {
         <nav id="site-menu" className={`nav-menu ${menuOpen ? 'open' : ''}`} aria-label="Main">
           <div className="nav-links">
             {/* 2026-11-27 later (student): How it works, Features (homepage section), About, Sources */}
-            <Link to="/how-it-works" onClick={close}>How it works</Link>
+            <Link to="/how-it-works" onClick={close}>How It Works</Link>
             <Link to="/#features" onClick={close}>Features</Link>
-            <Link to="/about" onClick={close}>About</Link>
             <Link to="/sources" onClick={close}>Sources</Link>
+            <Link to="/about" onClick={close}>About</Link>
           </div>
           <div className="nav-actions">
+            {/* 2026-11-27 (student): top right shows only the username (full text in the tooltip) */}
             {user ? (
-              <Link to="/app#account" className="btn btn-ghost nav-user" onClick={close} title="Your account">
+              <Link to="/app#account" className="btn btn-ghost nav-user" onClick={close} title={`Logged in as ${user.username}`}>
                 <span className="avatar" aria-hidden="true">{user.username.slice(0, 1).toUpperCase()}</span>
-                Logged in as {user.username}
+                {user.username}
               </Link>
             ) : (
-              <Link to="/login" className="btn btn-ghost" onClick={close}>Log in</Link>
+              <Link to="/login" className="btn btn-ghost" onClick={close}>Log In</Link>
             )}
-            <Link to={user ? '/app' : '/login'} className="btn btn-primary" onClick={close}>Get started</Link>
+            <Link to={user ? '/app' : '/login'} className="btn btn-primary" onClick={close}>Get Started</Link>
           </div>
         </nav>
       </div>
@@ -72,7 +73,7 @@ export function SiteFooter() {
         <div>
           <Brand />
           <p className="footer-disclaimer">
-            Decision support for sports-field managers and grounds crews, not an irrigation
+            Decision support for turf teams, not an irrigation
             controller. Photo AI results are preliminary: confirm with a turf expert before treating.
             A person always makes the final call after looking at the field.
           </p>
@@ -80,20 +81,20 @@ export function SiteFooter() {
         <div>
           <h2 className="footer-heading">Explore</h2>
           <ul className="footer-links">
-            <li><Link to="/app">Get started</Link></li>
-            <li><Link to="/how-it-works">How it works</Link></li>
+            <li><Link to="/app">Get Started</Link></li>
+            <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/#features">Features</Link></li>
-            <li><Link to="/about">About</Link></li>
             <li><Link to="/sources">Sources</Link></li>
+            <li><Link to="/about">About</Link></li>
             <li>
               <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-                <Icon name="github" size={16} /> Source code on GitHub
+                <Icon name="github" size={16} /> Source Code on GitHub
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <h2 className="footer-heading">Data credits</h2>
+          <h2 className="footer-heading">Data Credits</h2>
           <ul className="footer-links footer-credits">
             <li>
               Contains modified Copernicus Sentinel-2 data (

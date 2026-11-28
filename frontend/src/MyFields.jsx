@@ -60,7 +60,7 @@ function RankedField({ entry, onShow }) {
       )}
       <div className="button-row">
         <button type="button" className="secondary" onClick={() => onShow(field)}>
-          Show on map
+          Show on Map
         </button>
       </div>
     </li>
@@ -97,12 +97,12 @@ export default function MyFields({ user, onShow }) {
       </p>
       <div className="dates">
         <label>
-          Check as of
+          Check As Of
           <input type="date" value={asOf} max={today()} onChange={(e) => setAsOf(e.target.value)} />
         </label>
       </div>
       <button type="button" onClick={handleRank} disabled={busy || !asOf}>
-        {busy ? 'Ranking…' : 'Rank my fields'}
+        {busy ? 'Ranking…' : 'Rank My Fields'}
       </button>
       {busy && <p className="muted">Getting real satellite and weather data for each field…</p>}
       {error && <p className="problems-box">{error}</p>}
@@ -117,7 +117,7 @@ export default function MyFields({ user, onShow }) {
 
       {ranking && ranking.status === 'ok' && (
         <>
-          <h3>Check these first this week</h3>
+          <h3>Check These First This Week</h3>
           <ol className="ranked-list">
             {ranking.fields.map((entry) => (
               <RankedField key={entry.field.id} entry={entry} onShow={onShow} />

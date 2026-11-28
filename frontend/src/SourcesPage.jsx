@@ -11,9 +11,9 @@ const repo = (path) => `${GITHUB_URL}/blob/main/${path}`;
 const SECTIONS = [
   ['data', 'Data'],
   ['science', 'Science'],
-  ['regions', 'Grass regions'],
-  ['ai', 'AI models'],
-  ['results', 'Our test results'],
+  ['regions', 'Grass Regions'],
+  ['ai', 'AI Models'],
+  ['results', 'Our Test Results'],
   ['software', 'Software'],
 ];
 
@@ -35,7 +35,7 @@ export default function SourcesPage() {
         <header className="about-hero">
           <div className="container">
             <p className="eyebrow">Sources</p>
-            <h1>Where the data, methods and numbers come from</h1>
+            <h1>Where the Data, Methods and Numbers Come From</h1>
             <p className="lead">
               Everything SpectralTurf AI shows comes from these sources. Cutoffs that are not from a
               source are marked as this project&apos;s own choices.
@@ -45,7 +45,7 @@ export default function SourcesPage() {
 
         <div className="container about-grid">
           <nav className="about-toc" aria-label="On this page">
-            <p className="toc-title">On this page</p>
+            <p className="toc-title">On This Page</p>
             <ol>
               {SECTIONS.map(([id, label]) => (
                 <li key={id}><a href={`#${id}`}>{label}</a></li>
@@ -58,7 +58,7 @@ export default function SourcesPage() {
               <h2>Data</h2>
               <ul>
                 <li>
-                  <strong>Satellite images:</strong> Copernicus Sentinel-2 Level-2A, from the{' '}
+                  <strong>Satellite Images:</strong> Copernicus Sentinel-2 Level-2A, from the{' '}
                   <Ext href="https://dataspace.copernicus.eu/">Copernicus Data Space Ecosystem</Ext>{' '}
                   (contains modified Copernicus Sentinel-2 data). Cloud and shadow masking uses
                   Sentinel-2&apos;s own scene classification (SCL) layer.
@@ -68,12 +68,12 @@ export default function SourcesPage() {
                   <Ext href="https://open-meteo.com/">Open-Meteo.com</Ext> (historical archive and forecast).
                 </li>
                 <li>
-                  <strong>Field outlines for training and place search:</strong> ©{' '}
+                  <strong>Field Outlines for Training and Place Search:</strong> ©{' '}
                   <Ext href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Ext>, searched with{' '}
                   <Ext href="https://nominatim.openstreetmap.org/">Nominatim</Ext>.
                 </li>
                 <li>
-                  <strong>Background maps (for drawing only, never analyzed):</strong>{' '}
+                  <strong>Background Maps (for Drawing Only, Never Analyzed):</strong>{' '}
                   <Ext href="https://www.esri.com/">Esri World Imagery</Ext> and{' '}
                   <Ext href="https://www.openstreetmap.org/copyright">OpenStreetMap</Ext>.
                 </li>
@@ -87,19 +87,19 @@ export default function SourcesPage() {
                 <li><strong>NDMI</strong> (leaf moisture, near-infrared vs. short-wave infrared): Gao, B.-C. (1996), &ldquo;NDWI — A normalized difference water index for remote sensing of vegetation liquid water from space,&rdquo; <em>Remote Sensing of Environment</em> 58.</li>
                 <li><strong>NGRDI</strong> (green vs. yellow): Tucker, C. J. (1979), &ldquo;Red and photographic infrared linear combinations for monitoring vegetation,&rdquo; <em>Remote Sensing of Environment</em> 8.</li>
                 <li>
-                  &ldquo;What to check when you visit&rdquo; points to{' '}
+                  &ldquo;What to Check When You Visit&rdquo; points to{' '}
                   <Ext href="https://extension.colostate.edu/">Colorado State University Extension</Ext>.
                 </li>
                 <li className="callout">
                   The inspection cutoffs (NGRDI 0.15, NDVI 0.5, NDMI 0.0, 0.20 below the median, 5% / 50%,
-                  20 clear pixels) and the photo AI&apos;s 75% &ldquo;Uncertain&rdquo; line are{' '}
+                  20 clear pixels) and the Photo AI&apos;s 75% &ldquo;Uncertain&rdquo; line are{' '}
                   <strong>this project&apos;s choices</strong>, made from real data, not published standards.
                 </li>
               </ul>
             </section>
 
             <section id="regions">
-              <h2>Grass regions</h2>
+              <h2>Grass Regions</h2>
               <p>
                 The 7-region split is our own approximation. Zone framework:{' '}
                 {REGION_DATA.sources.framework.map((s, i) => (
@@ -119,7 +119,7 @@ export default function SourcesPage() {
             </section>
 
             <section id="ai">
-              <h2>AI models</h2>
+              <h2>AI Models</h2>
               <ul>
                 <li>
                   <strong>Weather AI:</strong> our own gradient-boosting model, trained with{' '}
@@ -134,18 +134,18 @@ export default function SourcesPage() {
                   articles.
                 </li>
                 <li>
-                  <strong>AI assistant:</strong> answers written by{' '}
+                  <strong>AI Assistant:</strong> answers written by{' '}
                   <Ext href="https://ai.google.dev/">Google Gemini</Ext>, only from the app&apos;s own tool results.
                 </li>
               </ul>
             </section>
 
             <section id="results">
-              <h2>Our test results</h2>
+              <h2>Our Test Results</h2>
               <p>The numbers on the homepage come straight from these result files in the source code:</p>
               <ul>
-                <li><Ext href={repo('ml/results_v3.md')}>Weather AI test results (ml/results_v3.md)</Ext></li>
-                <li><Ext href={repo('ml_photo/results_onnx.md')}>Photo AI test results (ml_photo/results_onnx.md)</Ext></li>
+                <li><Ext href={repo('ml/results_v3.md')}>Weather AI Test Results (ml/results_v3.md)</Ext></li>
+                <li><Ext href={repo('ml_photo/results_onnx.md')}>Photo AI Test Results (ml_photo/results_onnx.md)</Ext></li>
               </ul>
             </section>
 

@@ -36,12 +36,12 @@ export function AccountMenu({ user, open, onOpenChange, children }) {
         ) : (
           <Icon name="user" size={18} />
         )}
-        <span className="account-label">{user ? user.username : 'Log in'}</span>
+        <span className="account-label">{user ? user.username : 'Log In'}</span>
       </button>
       {open && (
         <div id="account-popover" className="account-popover" role="dialog" aria-label="Your account">
           <div className="popover-head">
-            <h2>Your account</h2>
+            <h2>Your Account</h2>
             <button type="button" className="icon-button" onClick={() => onOpenChange(false)} aria-label="Close">
               <Icon name="close" size={18} />
             </button>

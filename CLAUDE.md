@@ -195,6 +195,19 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   Homepage: steps section + "Built on open data" strip removed. About = project, regions (sources
   -> Sources page), limitations, privacy, GitHub. Footer Explore links updated. Checked in Chrome
   (port 5175, no backend): nav, Features scroll from home and from /sources, pages, 390 px menu.
+- 2026-11-27 UI round (student, on `version-2`): LOGO = the student's own References/logo.jpg, cut to
+  a circle with a transparent outside -> frontend/public/logo.png (favicon too; Icons.Logo is now an
+  <img>; public/logo.svg removed). Nav order How It Works, Features, Sources, About. TITLE CASE for all
+  headings, tabs, buttons, card/panel titles, nav (site + app); feature names capitalized in prose
+  (Photo AI, Weather AI, What-If Simulator). App panel titles now "What-If Simulator", "Photo AI Check",
+  "Ask SpectralTurf AI — Agent". Top right shows only the username (tooltip "Logged in as ...").
+  Homepage: eyebrow "For Turf Teams · Satellite + AI Analysis"; h1 "Find Turf Damage Early With
+  Satellite, Weather and Photo AI"; lead says the AI is tested on local Denver-area fields (TRUE for
+  the Weather AI only; the Photo AI test photos are mostly public datasets/articles) and ends "to
+  locate damage"; "Validated in the Denver Area" (no "validated in Colorado" anywhere); audience title
+  "Built for Teams Who Look After Large, Continuous Turf (2+ Acres)"; regions lead mentions climates
+  and environments; Features section = 12 cards in the order you use the app. How It Works steps:
+  step 1 no "in Colorado", step 3 "the grounds crew", step 4 "preliminary analysis".
 - Still to do: Stage 10 Step 11 (README update, slides, demo video); student approval of
   `version-2`; push of the renamed branch (ask first); real-phone test.
 - All tests passed on 2026-11-25 (version-2): test_indices, test_accounts 16, test_predict 58,

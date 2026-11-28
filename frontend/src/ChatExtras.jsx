@@ -69,7 +69,7 @@ export function PhotoButton({ photo, onChange, disabled }) {
         <div className="chat-photo-preview">
           <img src={photo.preview} alt="Photo to send with your question" />
           <button type="button" className="link-button" onClick={() => onChange(null)} disabled={disabled}>
-            Remove photo
+            Remove Photo
           </button>
         </div>
       ) : (

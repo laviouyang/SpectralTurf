@@ -10,7 +10,7 @@ const LAYERS = [
   { id: 'inspection', label: 'Inspection' },
   { id: 'ndvi', label: 'NDVI' },
   { id: 'ndmi', label: 'NDMI' },
-  { id: 'true_color', label: 'True color' },
+  { id: 'true_color', label: 'True Color' },
   { id: 'none', label: 'None' },
 ];
 
@@ -50,7 +50,7 @@ function Legend({ scale, rejectedColor, lowLabel, highLabel, note }) {
 function VisitChecklist() {
   return (
     <details className="checklist">
-      <summary>What to check when you visit</summary>
+      <summary>What to Check When You Visit</summary>
       <ul>
         <li>Is the spot actually turf? It may be bare dirt, a path, an infield edge, or a goal area.</li>
         <li>Does the grass look thin, worn, brown, or patchy compared with nearby turf?</li>
@@ -98,7 +98,7 @@ function InspectionCard({ inspection, onShowOnMap }) {
       </p>
       {inspection.status === 'may_warrant_inspection' && (
         <button type="button" className="secondary" onClick={onShowOnMap}>
-          Show the flagged areas on the map
+          Show the Flagged Areas on the Map
         </button>
       )}
       <p className="muted">
@@ -106,7 +106,7 @@ function InspectionCard({ inspection, onShowOnMap }) {
         project, not a validated method. It shows where to look, not what is wrong.
       </p>
       <details>
-        <summary>How this rule works</summary>
+        <summary>How This Rule Works</summary>
         <p>{inspection.rule}</p>
         {baseline && (
           <>
@@ -194,7 +194,7 @@ export default function Results({ result, layer, onLayerChange }) {
 
       {/* ---- Map layer choice and legend ---- */}
       <section className="card">
-      <h4 className="card-title">Map layer</h4>
+      <h4 className="card-title">Map Layer</h4>
       <div className="layer-choice" role="radiogroup" aria-label="Map layer">
         {LAYERS.map(({ id, label }) => (
           <label key={id}>
@@ -304,7 +304,7 @@ export default function Results({ result, layer, onLayerChange }) {
 
       {/* ---- What the numbers mean ---- */}
       <details className="card">
-      <summary className="card-title">What these numbers mean</summary>
+      <summary className="card-title">What These Numbers Mean</summary>
       <p>
         <strong>NDVI</strong> compares near-infrared and red light. Green, leafy grass reflects much
         more near-infrared than red, so it scores high. Approximate typical values: water below 0,
@@ -330,7 +330,7 @@ export default function Results({ result, layer, onLayerChange }) {
 
       {/* ---- Data quality ---- */}
       <details className="card" open>
-      <summary className="card-title">Data quality</summary>
+      <summary className="card-title">Data Quality</summary>
       <ul className="facts">
         <li>
           Clear pixels: {pixels.valid_after_masking.toLocaleString()} of{' '}
@@ -379,7 +379,7 @@ export default function Results({ result, layer, onLayerChange }) {
       </details>
 
       <details className="card">
-        <summary className="card-title">Full backend response (raw data)</summary>
+        <summary className="card-title">Full Backend Response (Raw Data)</summary>
         <pre>{JSON.stringify(rawWithoutImages, null, 2)}</pre>
       </details>
       <p className="attribution">Data: {result.source}. Contains modified Copernicus Sentinel data {observation.date.slice(0, 4)}.</p>

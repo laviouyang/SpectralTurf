@@ -40,7 +40,7 @@ function Estimate({ name, result }) {
 }
 
 // fieldLabel (Version 2): the name shown on the estimate for the picked field.
-export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on the map' }) {
+export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on the Map' }) {
   const [limits, setLimits] = useState(null);
   const [asOf, setAsOf] = useState(today());
   const [dryDays, setDryDays] = useState(7);
@@ -153,7 +153,7 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
 
       {!started && (
         <button type="button" onClick={() => setStarted(true)} disabled={nothingToRun}>
-          Run scenario
+          Run Scenario
         </button>
       )}
       {nothingToRun && <p className="muted">Draw a field on the map{user ? ' or tick “Also show My Fields”' : ''} first.</p>}

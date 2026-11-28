@@ -24,7 +24,7 @@ const STYLE = {
 
 
 function statusText(id) {
-  return id === VALIDATED_REGION ? 'Validated' : 'Coming soon';
+  return id === VALIDATED_REGION ? 'Validated' : 'Coming Soon';
 }
 
 export default function RegionMap() {
@@ -109,10 +109,10 @@ export default function RegionMap() {
           <p className="region-info-kicker">Region {shown.id}</p>
           <h3>{shown.name}</h3>
           <p className={`region-badge ${shown.id === VALIDATED_REGION ? 'ok' : 'soon'}`}>
-            {shown.id === VALIDATED_REGION ? '✓ Validated (Denver-area fields)' : 'Coming soon'}
+            {shown.id === VALIDATED_REGION ? '✓ Validated (Denver-Area Fields)' : 'Coming Soon'}
           </p>
           <p className="muted">Climate: {shown.climate}</p>
-          <p><strong>Common lawn and sports-field grasses:</strong></p>
+          <p><strong>Common Lawn and Sports-Field Grasses:</strong></p>
           <ul>
             {shown.grasses.map((g) => <li key={g}>{g}</li>)}
           </ul>
@@ -144,7 +144,7 @@ export default function RegionMap() {
       </p>
 
       <details className="region-list">
-        <summary>All regions as a list (text version of the map)</summary>
+        <summary>All Regions as a List (Text Version of the Map)</summary>
         <ol>
           {REGIONS.map((r) => (
             <li key={r.id}>
