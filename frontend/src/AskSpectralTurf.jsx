@@ -98,7 +98,7 @@ export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, u
         )}, as of {asOf}. Answers use only
         SpectralTurf AI data; the AI never gives watering amounts or names a cause. Your question and
         field data are sent to Google Gemini (no username, no field names, no map location).
-        A photo is NOT sent to Gemini: SpectralTurf AI&apos;s own photo AI checks it on our server
+        A photo is NOT sent to Gemini: SpectralTurf AI&apos;s own Photo AI checks it on our server
         (hidden GPS data removed, never stored) and Gemini only gets that result. Please don&apos;t
         type personal information or send photos of people.
       </p>
@@ -142,7 +142,7 @@ export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, u
                 <ReadAloud text={m.reply.answer} />
                 {m.reply.photo_used && (
                   <p className="muted">
-                    The photo was checked by SpectralTurf AI&apos;s photo AI (&ldquo;looks most like&rdquo;):
+                    The photo was checked by SpectralTurf AI&apos;s Photo AI (&ldquo;looks most like&rdquo;):
                     preliminary AI result — it can be wrong; confirm with a turf expert before treating.
                     The photo is not a measurement; numbers
                     come from satellite data.

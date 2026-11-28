@@ -36,11 +36,11 @@ export default function FieldPicker({ label, value, onChange, fields, mapAvailab
       <select value={shown} onChange={(e) => onChange(e.target.value)}>
         {(required || !shown) && <option value="">— Pick a field —</option>}
         <option value="map" disabled={!mapAvailable}>
-          Field on the map{mapAvailable ? '' : ' (draw or analyze one first)'}
+          Field on the Map{mapAvailable ? '' : ' (draw or analyze one first)'}
         </option>
         {fields.map((f) => (
           <option key={f.id} value={String(f.id)}>
-            {f.name || 'Unnamed field'} (saved{f.observation_date ? `, image ${f.observation_date}` : ''})
+            {f.name || 'Unnamed Field'} (saved{f.observation_date ? `, image ${f.observation_date}` : ''})
           </option>
         ))}
       </select>

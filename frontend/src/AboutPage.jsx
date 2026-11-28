@@ -11,8 +11,8 @@ import { Link } from './router.jsx';
 import { GITHUB_URL, SiteFooter, SiteNav } from './SiteChrome.jsx';
 
 const SECTIONS = [
-  ['project', 'The project'],
-  ['regions', 'Grass regions'],
+  ['project', 'The Project'],
+  ['regions', 'Grass Regions'],
   ['limits', 'Limitations'],
   ['privacy', 'Privacy'],
 ];
@@ -26,13 +26,13 @@ export default function AboutPage() {
         <header className="about-hero">
           <div className="container">
             <p className="eyebrow">About</p>
-            <h1>About SpectralTurf AI, and what it can&apos;t do</h1>
+            <h1>About SpectralTurf AI, and What It Can&apos;t Do</h1>
           </div>
         </header>
 
         <div className="container about-grid">
           <nav className="about-toc" aria-label="On this page">
-            <p className="toc-title">On this page</p>
+            <p className="toc-title">On This Page</p>
             <ol>
               {SECTIONS.map(([id, label]) => (
                 <li key={id}><a href={`#${id}`}>{label}</a></li>
@@ -42,7 +42,7 @@ export default function AboutPage() {
 
           <article className="prose">
             <section id="project">
-              <h2>The project</h2>
+              <h2>The Project</h2>
               <p>
                 SpectralTurf AI is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
                 question: can free satellite images tell a grounds crew which part of a big grass field
@@ -51,17 +51,17 @@ export default function AboutPage() {
               <p>
                 It is <strong>decision support</strong>. It points to where to look and says how sure it
                 is. It does not control irrigation, tell anyone how much to water, or replace a turf
-                expert: photo results are preliminary, and a person always checks the field before
+                expert: Photo AI results are preliminary, and a person always checks the field before
                 acting.
               </p>
               <p>
-                How each part works is on the <Link to="/how-it-works">How it works</Link> page; every
+                How each part works is on the <Link to="/how-it-works">How It Works</Link> page; every
                 data source and reference is on the <Link to="/sources">Sources</Link> page.
               </p>
             </section>
 
             <section id="regions">
-              <h2>Grass regions</h2>
+              <h2>Grass Regions</h2>
               <p>
                 The region is only a label; the satellite math is the same everywhere. Only Region 3
                 (Northern &amp; Central Plains) is validated, because the baseline, color cutoff and AI
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 <li>One image is one day; thin haze can slip past cloud masking.</li>
                 <li>Dormant grass, other grass types and artificial turf can look low without a problem.</li>
                 <li>Low values say <em>where</em> to look, never <em>why</em>.</li>
-                <li>The photo AI learned mostly from public datasets and articles, not real sports fields, so real-world accuracy may be lower.</li>
+                <li>The Photo AI learned mostly from public datasets and articles, not real sports fields, so real-world accuracy may be lower.</li>
               </ul>
             </section>
 
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <p>
                 The source code is on <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>.
               </p>
-              <p><Link to="/login" className="btn btn-primary">Get started</Link></p>
+              <p><Link to="/login" className="btn btn-primary">Get Started</Link></p>
             </section>
           </article>
         </div>

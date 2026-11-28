@@ -55,7 +55,7 @@ function AccuracyNote({ accuracy }) {
   if (!accuracy) return null;
   return (
     <details className="photo-accuracy">
-      <summary>How accurate is this?</summary>
+      <summary>How Accurate Is This?</summary>
       <p>
         On {accuracy.test_photos} test photos the model never saw during training (kept apart by site or
         source), it picked the right category for <strong>{accuracy.accuracy_percent}%</strong> of them.
@@ -103,7 +103,7 @@ export default function PhotoCheck() {
   return (
     <div className="photo-check">
       <p className="hint">
-        Upload or take a photo of the grass. SpectralTurf AI&apos;s photo AI says which of 6 categories it
+        Upload or take a photo of the grass. SpectralTurf AI&apos;s Photo AI says which of 6 categories it
         looks most like. The photo is not stored, and its hidden GPS data is removed.
       </p>
       <input ref={upload} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={choose} />

@@ -127,7 +127,7 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
       <p className="next-step"><strong>AI estimate based on satellite + weather history. Confirm in person.</strong></p>
       <div className="dates">
         <label>
-          Check as of
+          Check As Of
           <input type="date" value={asOf} max={today()} onChange={(e) => setAsOf(e.target.value)} />
         </label>
       </div>

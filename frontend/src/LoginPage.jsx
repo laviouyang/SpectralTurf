@@ -21,13 +21,13 @@ export default function LoginPage() {
       <SiteNav />
       <main className="section container login-page">
         <div className="login-card">
-          <h1>{user ? 'You are logged in' : 'Log in to SpectralTurf AI'}</h1>
+          <h1>{user ? 'You Are Logged In' : 'Log In to SpectralTurf AI'}</h1>
           {user === undefined && <p className="muted">Checking…</p>}
           {user === null && (
             <>
               <LoginForm onUserChange={() => navigate('/app')} />
               <p className="login-skip">
-                <Link to="/app">Continue without an account →</Link>
+                <Link to="/app">Continue Without an Account →</Link>
                 <br />
                 <span className="muted">
                   Without an account you can still draw and analyze a field. My Fields, the AI checks
@@ -42,7 +42,7 @@ export default function LoginPage() {
                 Logged in as <strong>{user.username}</strong>.
               </p>
               <div className="button-row">
-                <Link to="/app" className="btn btn-primary">Get started</Link>
+                <Link to="/app" className="btn btn-primary">Get Started</Link>
                 <button
                   type="button"
                   className="secondary"
@@ -51,7 +51,7 @@ export default function LoginPage() {
                     setUser(null);
                   }}
                 >
-                  Log out
+                  Log Out
                 </button>
               </div>
             </>

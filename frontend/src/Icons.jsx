@@ -49,15 +49,8 @@ export function Icon({ name, size = 24, className = '' }) {
   );
 }
 
-// The SpectralTurf mark: a field (rounded square) seen from above, with turf stripes
-// and a satellite's orbit. The same drawing is in public/logo.svg (the browser tab icon).
+// The SpectralTurf AI logo (2026-11-27, student's own logo: References/logo.jpg, cut to a circle
+// with a transparent outside -> public/logo.png; also the browser tab icon).
 export function Logo({ size = 32 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect x="2" y="2" width="28" height="28" rx="8" fill="#125C49" />
-      <path d="M8 22h16M8 17.5h16M8 13h10" stroke="#74C7C3" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M5 9.5C10 4.5 21 3.5 27.5 8" stroke="#DDA747" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <circle cx="24" cy="6.3" r="2.2" fill="#F7F6EE" />
-    </svg>
-  );
+  return <img src="/logo.png" width={size} height={size} alt="" aria-hidden="true" className="logo-img" />;
 }
