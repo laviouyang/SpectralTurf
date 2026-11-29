@@ -43,8 +43,9 @@ export function SiteNav() {
         <nav id="site-menu" className={`nav-menu ${menuOpen ? 'open' : ''}`} aria-label="Main">
           <div className="nav-links">
             {/* 2026-11-27 later (student): How it works, Features (homepage section), About, Sources */}
-            <Link to="/how-it-works" onClick={close}>How It Works</Link>
+            {/* 2026-11-29 (student): Features first, then How It Works */}
             <Link to="/#features" onClick={close}>Features</Link>
+            <Link to="/how-it-works" onClick={close}>How It Works</Link>
             <Link to="/sources" onClick={close}>Sources</Link>
             <Link to="/about" onClick={close}>About</Link>
           </div>
@@ -82,8 +83,8 @@ export function SiteFooter() {
           <h2 className="footer-heading">Explore</h2>
           <ul className="footer-links">
             <li><Link to="/app">Get Started</Link></li>
-            <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/#features">Features</Link></li>
+            <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/sources">Sources</Link></li>
             <li><Link to="/about">About</Link></li>
             <li>

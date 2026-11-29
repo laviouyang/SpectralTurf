@@ -14,6 +14,7 @@ const STEPS = [
   { icon: 'satellite', title: 'Satellite + AI Analysis', text: 'SpectralTurf AI downloads the least-cloudy Sentinel-2 image, removes clouds and shadows, and compares greenness and leaf moisture with what the AI expected from recent weather.' },
   { icon: 'target', title: 'Inspect the Right Spots First', text: 'The map highlights the areas that may warrant a closer look, so the grounds crew walks to those spots first and sees for themselves.' },
   { icon: 'camera', title: 'Check a Photo on the Spot', text: 'Take a photo of the patch. The Photo AI says which of 6 categories it looks most like: a preliminary analysis for a turf expert to confirm.' },
+  { icon: 'chat', title: 'Ask the AI Agent and Explore', text: 'Ask SpectralTurf AI anything about your fields: which one needs a visit first, how greenness changed since the last image, what a dry or hot spell might do, or what the Photo AI saw in a photo. It answers from your field’s real data, with dates.' },
 ];
 
 const SECTIONS = [
@@ -35,14 +36,14 @@ export default function HowItWorksPage() {
             <p className="eyebrow">How It Works</p>
             <h1>From a Drawn Outline to a Photo Check at the Right Spot</h1>
             <p className="lead">
-              Four steps in the app, and what happens behind each one.
+              Five steps in the app, and what happens behind each one.
             </p>
           </div>
         </header>
 
-        <section className="section section-steps" aria-label="The four steps">
+        <section className="section section-steps" aria-label="The five steps">
           <div className="container">
-            <ol className="steps-grid steps-4">
+            <ol className="steps-grid steps-5">
               {STEPS.map((step, i) => (
                 <li className="step-card" key={step.title}>
                   <span className="step-icon"><Icon name={step.icon} size={28} /></span>

@@ -101,7 +101,7 @@ export default function SourcesPage() {
             <section id="regions">
               <h2>Grass Regions</h2>
               <p>
-                The 7-region split is our own approximation. Zone framework:{' '}
+                The 7-region split is my own approximation. Zone framework:{' '}
                 {REGION_DATA.sources.framework.map((s, i) => (
                   <span key={s.url}>{i > 0 && '; '}<Ext href={s.url}>{s.name}</Ext></span>
                 ))}.

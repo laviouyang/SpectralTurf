@@ -208,6 +208,12 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   "Built for Teams Who Look After Large, Continuous Turf (2+ Acres)"; regions lead mentions climates
   and environments; Features section = 12 cards in the order you use the app. How It Works steps:
   step 1 no "in Colorado", step 3 "the grounds crew", step 4 "preliminary analysis".
+- 2026-11-29 (student, on `version-2`): nav order Features, How It Works, Sources, About; homepage h1
+  "Find Turf Damage Early, Learn Its Likely Cause and Fix It Sooner"; lead mentions the Photo AI
+  showing the most likely cause and exploring with the AI agent; AI Weather Check card "avoids cloudy
+  days"; What-If card describes the sliders + month limit; region-3 note reworded (validated only
+  after an honest test); About/Sources "my own approximation"; How It Works step 5 "Ask the AI Agent
+  and Explore" (.steps-5 grid: 3 + 2 cards). Checked in Chrome (5175, no backend).
 - Still to do: Stage 10 Step 11 (README update, slides, demo video); student approval of
   `version-2`; push of the renamed branch (ask first); real-phone test.
 - All tests passed on 2026-11-25 (version-2): test_indices, test_accounts 16, test_predict 58,

@@ -78,9 +78,9 @@ const FEATURES = [
   { icon: 'satellite', title: 'Satellite Analysis', text: 'Greenness (NDVI), leaf moisture (NDMI) and true-color maps from the least-cloudy Sentinel-2 image, with honest data quality.' },
   { icon: 'target', title: 'Inspection Map', text: 'Highlights the spots that may warrant a closer look, with a checklist of what to check when you visit.' },
   { icon: 'list', title: 'My Fields', text: 'Save a field’s outline under a name and open it again any time, with or without analyzing it.' },
-  { icon: 'chart', title: 'AI Weather Check', text: 'Compares the newest clear image with what the Weather AI expected from recent weather, and estimates cloudy days.' },
+  { icon: 'chart', title: 'AI Weather Check', text: 'Compares the newest clear image with what the Weather AI expected from recent weather, and avoids cloudy days.' },
   { icon: 'shield', title: 'AI Priority Ranking', text: 'Ranks your saved fields so the one that most needs a visit comes first.' },
-  { icon: 'sliders', title: 'What-If Simulator', text: 'Shows how greenness might change after a dry or hot spell, within what the Weather AI has seen.' },
+  { icon: 'sliders', title: 'What-If Simulator', text: 'Set dry days, rain and daily high temperature for the 2 weeks after the latest clear image, and the Weather AI estimates the field’s greenness. A scenario, not a forecast: only weather that has really happened in that month is allowed.' },
   { icon: 'camera', title: 'Photo AI Diagnosis', text: 'Upload or take a photo of a problem patch. It shows which of 6 categories it looks most like, or says “Uncertain”.' },
   { icon: 'chat', title: 'Ask SpectralTurf AI', text: 'Plain-language answers built only from your field’s real data and Photo AI check, with dates.' },
 ];
@@ -106,12 +106,14 @@ export default function HomePage() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">For Turf Teams · Satellite + AI Analysis</p>
-              <h1>Find Turf Damage Early With Satellite, Weather and Photo AI</h1>
+              <h1>Find Turf Damage Early, Learn Its Likely Cause and Fix It Sooner</h1>
               <p className="lead">
                 SpectralTurf AI reads free Sentinel-2 satellite images and recent weather, with an AI
                 tested on local Denver-area fields, to show which parts of a park or sports field may
-                warrant a closer look. Turf teams walk to the right spots first, then check a photo of
-                any problem patch with the Photo AI to locate damage.
+                warrant a closer look. Turf teams walk to the right spots first, then use the Photo AI
+                on a problem patch to see what is most likely causing the bad grass. The AI agent lets
+                you explore even more: ask which field needs a visit first, how a field has changed, or
+                what a dry or hot spell might do.
               </p>
               <div className="hero-actions">
                 <Link to="/login" className="btn btn-primary btn-lg">

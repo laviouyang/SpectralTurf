@@ -136,10 +136,10 @@ export default function RegionMap() {
 
       <p className="state-note">
         <strong>Only Region 3 is validated right now</strong>, using real Denver-area fields: the
-        healthy-turf baseline, the color cutoff and the AI model were all made from them. Doing the
-        same for another region means downloading years of satellite and weather data for new fields
-        there and training and testing the AI again, which takes a lot of time and processing quota.
-        You can still analyze a field anywhere: the within-field check works everywhere, and other
+        healthy-turf baseline, the color cutoff and the AI model were all built and tested on them.
+        Each new region needs the same care: years of satellite and weather data from real fields
+        there, and a separate honest test of the AI on that region. A region is marked validated only
+        after it passes that test, so the app never claims accuracy it hasn&apos;t earned. You can still analyze a field anywhere: the within-field check works everywhere, and other
         results are marked &ldquo;not validated for this region yet&rdquo;.
       </p>
 

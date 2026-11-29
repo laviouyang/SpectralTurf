@@ -65,7 +65,7 @@ export default function AboutPage() {
               <p>
                 The region is only a label; the satellite math is the same everywhere. Only Region 3
                 (Northern &amp; Central Plains) is validated, because the baseline, color cutoff and AI
-                were made from Denver-area fields. The region map is our own approximation, not an official
+                were made from Denver-area fields. The region map is my own approximation, not an official
                 USDA map (sources on the <Link to="/sources#regions">Sources</Link> page).
               </p>
             </section>
