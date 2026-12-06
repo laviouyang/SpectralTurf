@@ -21,7 +21,7 @@ export default function LoginPage() {
       <SiteNav />
       <main className="section container login-page">
         <div className="login-card">
-          <h1>{user ? 'You Are Logged In' : 'Log In to SpectralTurf AI'}</h1>
+          <h1>{user ? 'You Are Logged In' : 'Log In to TurfSage SI'}</h1>
           {user === undefined && <p className="muted">Checking…</p>}
           {user === null && (
             <>

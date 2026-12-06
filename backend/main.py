@@ -1,5 +1,5 @@
 """
-main.py - The FastAPI web server for SpectralTurf AI.
+main.py - The FastAPI web server for TurfSage SI.
 
 Endpoints:
   GET  /api/health            -> quick "is the server running?" check
@@ -49,7 +49,7 @@ import sentinel
 # Load CDSE_CLIENT_ID and CDSE_CLIENT_SECRET from the .env file.
 load_dotenv()
 
-app = FastAPI(title="SpectralTurf AI backend")
+app = FastAPI(title="TurfSage SI backend")
 
 # CORS: browsers block a web page from calling a different address (our page is
 # on port 5173, this server is on 8000) unless the server says it's allowed.

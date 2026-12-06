@@ -1,5 +1,5 @@
 """
-accounts.py - User accounts and saved field history for SpectralTurf AI.
+accounts.py - User accounts and saved field history for TurfSage SI.
 
 Everything is stored in one small SQLite database file next to this code
 (backend/spectralturf.db). SQLite is built into Python, so nothing extra is installed.

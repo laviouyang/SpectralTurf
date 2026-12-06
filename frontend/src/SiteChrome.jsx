@@ -8,12 +8,15 @@ import { Link } from './router.jsx';
 import { Icon, Logo } from './Icons.jsx';
 
 export const GITHUB_URL = 'https://github.com/laviouyang/SpectralTurf';
+// Version 2.0 (2026-12-06): new name TurfSage SI (was SpectralTurf AI), tagline and version label.
+export const TAGLINE = 'See turf problems before they spread.';
+export const VERSION_LABEL = 'Version 2.0 \u2014 December 2026';
 
 export function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="SpectralTurf AI home">
+    <Link to="/" className="brand" aria-label="TurfSage SI home">
       <Logo size={32} />
-      <span className="brand-name">SpectralTurf AI</span>
+      <span className="brand-name">TurfSage SI</span>
     </Link>
   );
 }
@@ -73,6 +76,7 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <Brand />
+          <p className="footer-tagline">{TAGLINE}</p>
           <p className="footer-disclaimer">
             Decision support for turf teams, not an irrigation
             controller. Photo AI results are preliminary: confirm with a turf expert before treating.
@@ -120,7 +124,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="container footer-bottom">© 2026 Yuanzhi Ouyang</div>
+      <div className="container footer-bottom">© 2026 Yuanzhi Ouyang · TurfSage SI {VERSION_LABEL}</div>
     </footer>
   );
 }

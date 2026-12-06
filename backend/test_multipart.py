@@ -161,7 +161,7 @@ try:
             check("23. What if? accepts several pieces", r.status_code == 200 and seen["what_if"] == MULTI)
             r = client.post("/api/ai/ask", json={"question": "How is my field?", "geometry": MULTI, "exclude": [],
                                                  "field": "screen", "as_of": "2026-08-15"}, headers=auth)
-            check("24. Ask SpectralTurf AI gets all pieces (and Region 3) for the field on the map",
+            check("24. Ask TurfSage SI gets all pieces (and Region 3) for the field on the map",
                   r.status_code == 200 and seen["ask"] == (MULTI, 3))
         finally:
             predict.what_if, main.assistant.ask = real_what_if, real_ask

@@ -1,4 +1,13 @@
-# SpectralTurf AI — project context for Claude Code
+# TurfSage SI (was SpectralTurf AI) — project context for Claude Code
+
+**VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called
+**TurfSage SI**, tagline "See turf problems before they spread.", footer "Version 2.0 — December
+2026". Interface colors (ONE place: `:root` in frontend/src/theme.css): background #F8FAFC, text
+#0B1D2A, accent #2563EB, good #22C55E, warning #EAB308, red kept for flags. DATA colors (map pixels,
+legends, charts, photo bars, region map) must NOT change. Logo = frontend/public/logo.svg
+(`LOGO_SRC` in Icons.jsx). Internal names (folder, repo, .bat, spectralturf.db, render.yaml
+services, storage keys, AskSpectralTurf.jsx) keep the old name. Details: docs/STATUS.md (top).
+Older notes below still say "SpectralTurf AI".
 
 High school project, first for the **Congressional App Challenge** (deadline October 26, 2026,
 passed), now extended for **WAICY** (due **November 29, 2026**). Author: Yuanzhi (Lavi) Ouyang.
@@ -214,6 +223,13 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   days"; What-If card describes the sliders + month limit; region-3 note reworded (validated only
   after an honest test); About/Sources "my own approximation"; How It Works step 5 "Ask the AI Agent
   and Explore" (.steps-5 grid: 3 + 2 cards). Checked in Chrome (5175, no backend).
+- 2026-12-06 VERSION 2.0, PART A (student, NEW local branch `v3` from version-2 94ecafa; not pushed,
+  not merged): rebrand to TurfSage SI (see the top of this file + docs/STATUS.md). Rename done by
+  replacing the visible text "SpectralTurf AI" (code names untouched); assistant SYSTEM_PROMPT says
+  'You are "TurfSage SI"'. theme.css keeps the old variable names (--forest etc.) pointing at the new
+  palette. frontend/scripts/check_contrast.mjs (WCAG AA on 20 pairs, all pass). Homepage section
+  "What's New in Version 2.0" (WHATS_NEW in HomePage.jsx: only list what is built). Checked in Chrome
+  (5175, no backend): homepage, footer, app top bar.
 - Still to do: Stage 10 Step 11 (README update, slides, demo video); student approval of
   `version-2`; push of the renamed branch (ask first); real-phone test.
 - All tests passed on 2026-11-25 (version-2): test_indices, test_accounts 16, test_predict 58,

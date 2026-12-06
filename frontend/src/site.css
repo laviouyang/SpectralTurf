@@ -34,7 +34,7 @@
   font-size: clamp(1.75rem, 3.4vw, 2.6rem);
 }
 .section-tint {
-  background: #eef3ea;
+  background: #eef2f7;
 }
 .section-dark {
   background: var(--dark);
@@ -58,7 +58,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 246, 238, 0.86);
+  background: rgba(248, 250, 252, 0.9);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -111,8 +111,8 @@ button.nav-toggle:hover:not(:disabled) {
 .hero {
   padding: var(--s6) 0 var(--s7);
   background:
-    radial-gradient(1000px 500px at 85% 10%, rgba(116, 199, 195, 0.28), transparent 60%),
-    radial-gradient(700px 400px at 0% 100%, rgba(221, 167, 71, 0.12), transparent 60%),
+    radial-gradient(1000px 500px at 85% 10%, rgba(147, 197, 253, 0.3), transparent 60%),
+    radial-gradient(700px 400px at 0% 100%, rgba(34, 197, 94, 0.1), transparent 60%),
     var(--cream);
 }
 .hero-grid {
@@ -244,12 +244,12 @@ button.nav-toggle:hover:not(:disabled) {
 }
 .stat-text {
   margin-top: 12px !important;
-  color: rgba(247, 246, 238, 0.82);
+  color: rgba(248, 250, 252, 0.85);
 }
 .stat-source {
   margin-top: var(--s2) !important;
   font-size: 0.78rem;
-  color: rgba(247, 246, 238, 0.7);
+  color: rgba(248, 250, 252, 0.75);
 }
 .stat-source a {
   color: var(--mint);
@@ -471,7 +471,7 @@ button.nav-toggle:hover:not(:disabled) {
 }
 .cta-banner p {
   margin: 0;
-  color: rgba(247, 246, 238, 0.85);
+  color: rgba(248, 250, 252, 0.9);
 }
 .cta-banner .btn {
   flex-shrink: 0;
@@ -481,7 +481,7 @@ button.nav-toggle:hover:not(:disabled) {
 .site-footer {
   padding: var(--s6) 0 var(--s3);
   background: var(--dark);
-  color: rgba(247, 246, 238, 0.82);
+  color: rgba(248, 250, 252, 0.85);
 }
 .site-footer .brand {
   color: var(--cream);
@@ -535,7 +535,7 @@ button.nav-toggle:hover:not(:disabled) {
 /* ---------- About page ---------- */
 .about-hero {
   padding: var(--s6) 0 var(--s5);
-  background: radial-gradient(900px 400px at 90% 0%, rgba(116, 199, 195, 0.25), transparent 60%);
+  background: radial-gradient(900px 400px at 90% 0%, rgba(147, 197, 253, 0.28), transparent 60%);
 }
 .about-hero h1 {
   margin: 0 0 var(--s2);
@@ -1005,4 +1005,23 @@ button.nav-toggle:hover:not(:disabled) {
    (.section already has scroll-margin-top, so "Features" lands below the sticky nav). */
 .section-steps {
   padding-top: 0;
+}
+
+/* 2026-12-06 (Version 2.0): tagline under the homepage title and in the footer, "What's New" section */
+.hero-tagline {
+  margin: var(--s2) 0 0;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.footer-tagline {
+  margin: var(--s2) 0 0;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+.section-new {
+  padding-top: var(--s5);
+  padding-bottom: var(--s5);
+  border-top: 1px solid var(--line);
 }

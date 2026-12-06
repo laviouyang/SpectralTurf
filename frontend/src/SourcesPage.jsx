@@ -37,7 +37,7 @@ export default function SourcesPage() {
             <p className="eyebrow">Sources</p>
             <h1>Where the Data, Methods and Numbers Come From</h1>
             <p className="lead">
-              Everything SpectralTurf AI shows comes from these sources. Cutoffs that are not from a
+              Everything TurfSage SI shows comes from these sources. Cutoffs that are not from a
               source are marked as this project&apos;s own choices.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function SourcesPage() {
                 <Ext href="https://numpy.org/">NumPy</Ext>, <Ext href="https://react.dev/">React</Ext>,{' '}
                 <Ext href="https://leafletjs.com/">Leaflet</Ext> with Leaflet.draw, and{' '}
                 <Ext href="https://github.com/mfogel/polygon-clipping">polygon-clipping</Ext>. All of
-                SpectralTurf AI&apos;s own code is on <Ext href={GITHUB_URL}>GitHub</Ext>.
+                TurfSage SI&apos;s own code is on <Ext href={GITHUB_URL}>GitHub</Ext>.
               </p>
             </section>
           </article>

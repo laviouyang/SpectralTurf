@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TurfSage SI logo">
+  <!-- TurfSage SI logo (original, made 2026-12-06): a sage leaf with a small satellite orbit.
+       Colors: leaf #22C55E, orbit and satellite #2563EB, veins #F8FAFC.
+       To use your own logo, replace this file (see README, "Changing the logo"). -->
+  <!-- orbit, back half (behind the leaf) -->
+  <ellipse cx="32" cy="32" rx="29" ry="11" transform="rotate(-25 32 32)" fill="none" stroke="#2563EB" stroke-width="3"/>
+  <!-- sage leaf -->
+  <path d="M14 52 C9 30 24 10 52 10 C55 36 38 55 14 52 Z" fill="#22C55E"/>
+  <path d="M17 49 C27 38 37 26 48 14" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M27 38 L24 28 M35 29 L33 20 M29 36 L40 38 M37 27 L46 28" fill="none" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- orbit, front half (over the leaf) -->
+  <path d="M3 32 A29 11 0 0 0 61 32" transform="rotate(-25 32 32)" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <!-- satellite -->
+  <circle cx="58.3" cy="19.7" r="4.5" fill="#2563EB" stroke="#F8FAFC" stroke-width="1.5"/>
+</svg>

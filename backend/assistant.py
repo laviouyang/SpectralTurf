@@ -66,14 +66,14 @@ MAX_PHOTO_PIXELS = 50_000_000          # refuses absurd "image bombs"
 PHOTO_SIDE = 1024                      # the photo Gemini sees is at most 1024 px wide/high
 PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
 
-UI_LABEL = "AI-generated explanation based on SpectralTurf AI data. Confirm in person."
-NOT_SET_UP = ("Ask SpectralTurf AI is not available right now: the server has no working Gemini key. "
-              "Everything else in SpectralTurf AI still works.")
-BLOCKED = ("Sorry, the AI's answer did not pass SpectralTurf AI's safety checks (numbers must come "
-           "from SpectralTurf AI data; no watering advice or causes), so it is not shown. "
+UI_LABEL = "AI-generated explanation based on TurfSage SI data. Confirm in person."
+NOT_SET_UP = ("Ask TurfSage SI is not available right now: the server has no working Gemini key. "
+              "Everything else in TurfSage SI still works.")
+BLOCKED = ("Sorry, the AI's answer did not pass TurfSage SI's safety checks (numbers must come "
+           "from TurfSage SI data; no watering advice or causes), so it is not shown. "
            "Try asking more simply, or use the panels above.")
 
-SYSTEM_PROMPT = """You are "Ask SpectralTurf AI", the assistant inside SpectralTurf AI, a student-built
+SYSTEM_PROMPT = """You are "TurfSage SI", the assistant inside the TurfSage SI app, a student-built
 app that uses Sentinel-2 satellite images and weather to suggest which grass sports fields may
 warrant an in-person inspection.
 
@@ -91,16 +91,16 @@ Rules (always follow them):
    less. Never diagnose disease, pests or drought, and never claim to know the cause of a change.
    You may suggest things to look at in person (for example sprinkler coverage, dry or discolored
    patches, worn areas), as things to check, not as causes.
-6. SpectralTurf gives a prioritization signal, not a diagnosis. End with a short reminder to
+6. TurfSage SI gives a prioritization signal, not a diagnosis. End with a short reminder to
    confirm in person.
 7. You can only see the user's own saved fields ("field-1", "field-2", ...) and the field on
    screen ("screen"). Call fields by these ids. If the user is not logged in, only "screen" exists.
 8. NDVI (greenness) uses 10 m pixels; NDMI (moisture) uses 20 m pixels, so never imply finer
    detail. Thresholds and rules in the app are project choices, not published standards.
 9. Keep answers short (about 150 words or less), in plain language for a non-expert.
-10. If the question is not about the user's fields or SpectralTurf AI, say you can only help with those.
+10. If the question is not about the user's fields or TurfSage SI, say you can only help with those.
 11. Photos: you can NOT see photos. If the context says a photo is attached, call classify_photo to
-   get SpectralTurf's photo classifier result (a percentage for each category, the top category, and
+   get TurfSage SI's photo classifier result (a percentage for each category, the top category, and
    whether it is "Uncertain"). Explain it ONLY with this wording: "The photo looks most like <category>
    (<percent>%). Preliminary AI result - it can be wrong. Confirm with a turf expert before treating." If it is Uncertain, say the photo check is
    uncertain, to inspect in person, and that it is a preliminary AI result to confirm with a turf
@@ -111,7 +111,7 @@ Rules (always follow them):
    NDVI"), but the photo is not a measurement and you cannot know when or where it was taken. Never
    estimate NDVI or any other number from a photo.
 12. If a tool result has "grass_region", mention the field's region (number and name) once, and say
-   whether SpectralTurf is validated there. If it is not validated, say the baseline, color cutoff
+   whether TurfSage SI is validated there. If it is not validated, say the baseline, color cutoff
    and AI model were made from Denver-area fields, so those results may not be accurate there."""
 
 
@@ -145,7 +145,7 @@ class RateLimiter:
         if self.day != today:
             self.day, self.day_count = today, 0
         if self.day_count >= self.per_day:
-            raise AssistantError("Ask SpectralTurf AI has reached its daily limit. Please try again tomorrow.")
+            raise AssistantError("Ask TurfSage SI has reached its daily limit. Please try again tomorrow.")
         times.append(now)
         self.day_count += 1
 
@@ -456,7 +456,7 @@ TOOLS = {
     "get_ranking": (tool_get_ranking, "Rank the user's saved fields: which to inspect first "
                                       "(logged-in users only).", None),
     "classify_photo": (tool_classify_photo,
-                       "SpectralTurf's photo classifier result for the photo attached to this question: "
+                       "TurfSage SI's photo classifier result for the photo attached to this question: "
                        "which category it looks most like (a preliminary AI result), with a percentage for each.",
                        PHOTO_PARAM),
     "get_field_history": (tool_get_field_history,
@@ -615,7 +615,7 @@ def rule_problems(answer, sources):
     if DISEASE_RE.search(answer):
         problems.append("it suggests a disease, pest or stress diagnosis")
     if SPECIFIC_NAME_RE.search(answer):  # added 2026-11-26
-        problems.append("it names a specific disease or pest (only SpectralTurf's photo categories are allowed)")
+        problems.append("it names a specific disease or pest (only TurfSage SI's photo categories are allowed)")
     return problems
 
 
@@ -701,7 +701,7 @@ def ask(question, ctx, call=None, photo=None):
 
     who = "logged in" if ctx.logged_in else "not logged in"
     screen = "a field is drawn on the map ('screen')" if ctx.screen else "no field is drawn on the map"
-    attached = ("; the user attached a photo: you cannot see it, call classify_photo for SpectralTurf's "
+    attached = ("; the user attached a photo: you cannot see it, call classify_photo for TurfSage SI's "
                 "photo check result (see rule 11)") if photo else ""
     picked = f"; the user picked ONE field ('{ctx.focus}'): answer only about that field" if ctx.focus else ""
     if ctx.grass_region:  # added 2026-11-25 (rule 12)
@@ -716,7 +716,7 @@ def ask(question, ctx, call=None, photo=None):
     problems = (rule_problems(answer, sources) + photo_problems(answer, used)) if answer else ["the answer was empty"]
     if problems:  # one chance to fix it
         contents.append({"role": "user", "parts": [{"text":
-            "Your answer broke SpectralTurf's rules: " + "; ".join(problems) + ". Rewrite it. Use only "
+            "Your answer broke TurfSage SI's rules: " + "; ".join(problems) + ". Rewrite it. Use only "
             "numbers and dates copied from tool results (call tools again if needed); if the data is "
             "missing, say 'not enough data'. No watering advice, no causes, no disease names. For a "
             "photo: 'looks most like <category> (<percent>%). Preliminary AI result - it can be wrong. Confirm with a turf expert before treating.'."}]})

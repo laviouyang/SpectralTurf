@@ -16,7 +16,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from './router.jsx';
 import { Icon } from './Icons.jsx';
-import { SiteFooter, SiteNav } from './SiteChrome.jsx';
+import { SiteFooter, SiteNav, TAGLINE } from './SiteChrome.jsx';
 import facts from './previewFacts.json';
 import RegionMap from './RegionMap.jsx';
 
@@ -82,7 +82,13 @@ const FEATURES = [
   { icon: 'shield', title: 'AI Priority Ranking', text: 'Ranks your saved fields so the one that most needs a visit comes first.' },
   { icon: 'sliders', title: 'What-If Simulator', text: 'Set dry days, rain and daily high temperature for the 2 weeks after the latest clear image, and the Weather AI estimates the field’s greenness. A scenario, not a forecast: only weather that has really happened in that month is allowed.' },
   { icon: 'camera', title: 'Photo AI Diagnosis', text: 'Upload or take a photo of a problem patch. It shows which of 6 categories it looks most like, or says “Uncertain”.' },
-  { icon: 'chat', title: 'Ask SpectralTurf AI', text: 'Plain-language answers built only from your field’s real data and Photo AI check, with dates.' },
+  { icon: 'chat', title: 'Ask TurfSage SI', text: 'Plain-language answers built only from your field’s real data and Photo AI check, with dates.' },
+];
+
+// "What's New in Version 2.0" (2026-12-06). Only list what is really built: update this list
+// when a part is finished.
+const WHATS_NEW = [
+  { icon: 'eye', title: 'New Name and Design', text: 'SpectralTurf AI is now TurfSage SI, with a new logo and a cleaner blue-and-green look. The map and chart colors for the data did not change.' },
 ];
 
 const PRINCIPLES = [
@@ -107,8 +113,9 @@ export default function HomePage() {
             <div className="hero-copy">
               <p className="eyebrow">For Turf Teams · Satellite + AI Analysis</p>
               <h1>Find Turf Damage Early, Learn Its Likely Cause and Fix It Sooner</h1>
+              <p className="hero-tagline">{TAGLINE}</p>
               <p className="lead">
-                SpectralTurf AI reads free Sentinel-2 satellite images and recent weather, with an AI
+                TurfSage SI reads free Sentinel-2 satellite images and recent weather, with an AI
                 tested on local Denver-area fields, to show which parts of a park or sports field may
                 warrant a closer look. Turf teams walk to the right spots first, then use the Photo AI
                 on a problem patch to see what is most likely causing the bad grass. The AI agent lets
@@ -124,6 +131,23 @@ export default function HomePage() {
               <p className="hero-note">Free to Try · Validated in the Denver Area · No Account Needed to Analyze</p>
             </div>
             <LivePreview />
+          </div>
+        </section>
+
+        {/* ---- What's new in Version 2.0 (added 2026-12-06) ---- */}
+        <section id="whats-new" className="section section-new" aria-labelledby="new-title">
+          <div className="container">
+            <p className="eyebrow">Version 2.0 · December 2026</p>
+            <h2 id="new-title" className="section-title">What&apos;s New in Version 2.0</h2>
+            <div className="feature-grid">
+              {WHATS_NEW.map((n) => (
+                <div className="feature-card" key={n.title}>
+                  <span className="feature-icon"><Icon name={n.icon} size={24} /></span>
+                  <h3>{n.title}</h3>
+                  <p>{n.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -152,7 +176,7 @@ export default function HomePage() {
             <p className="lead-sm">
               Different parts of the country grow different grasses and have different climates and
               environments. Click a region to see its
-              common grasses and whether SpectralTurf AI is validated there yet.
+              common grasses and whether TurfSage SI is validated there yet.
             </p>
             <RegionMap />
           </div>
@@ -254,7 +278,7 @@ export default function HomePage() {
           <div className="container">
             <div className="cta-banner">
               <div>
-                <h2>Try SpectralTurf AI on Your Field</h2>
+                <h2>Try TurfSage SI on Your Field</h2>
                 <p>Outline a park or sports field and get a real satellite check, usually within a minute. Then check a photo of any problem spot.</p>
               </div>
               <Link to="/login" className="btn btn-gold btn-lg">

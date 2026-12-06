@@ -17,12 +17,12 @@ import SourcesPage from './SourcesPage.jsx';
 import { SiteFooter, SiteNav } from './SiteChrome.jsx';
 
 const TITLES = {
-  '/': 'SpectralTurf AI: satellite + AI turf inspection priority',
-  '/app': 'SpectralTurf AI app',
-  '/about': 'About SpectralTurf AI',
-  '/how-it-works': 'How SpectralTurf AI works',
-  '/sources': 'Sources · SpectralTurf AI',
-  '/login': 'Log in · SpectralTurf AI',
+  '/': 'TurfSage SI: See turf problems before they spread',
+  '/app': 'TurfSage SI app',
+  '/about': 'About TurfSage SI',
+  '/how-it-works': 'How TurfSage SI works',
+  '/sources': 'Sources · TurfSage SI',
+  '/login': 'Log in · TurfSage SI',
 };
 
 function NotFound() {
@@ -43,7 +43,7 @@ export default function Site() {
   const { path } = useLocation();
 
   useEffect(() => {
-    document.title = TITLES[path] ?? 'Page not found · SpectralTurf AI';
+    document.title = TITLES[path] ?? 'Page not found · TurfSage SI';
   }, [path]);
 
   if (path === '/') return <HomePage />;

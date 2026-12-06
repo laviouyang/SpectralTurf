@@ -1,29 +1,55 @@
 /*
- * theme.css - SpectralTurf design system (added 2026-11-23, UI redesign).
+ * theme.css - TurfSage SI design system. THE ONE PLACE for interface colors.
+ * (First added 2026-11-23 as the SpectralTurf redesign; recolored 2026-12-06 for Version 2.0.)
  * Loaded after App.css, so these rules restyle the existing components without changing them.
  *
- * Colors: dark #0B2B2F, forest #125C49, teal #1C897D, mint #74C7C3, cream #F7F6EE,
- * gold #DDA747 (warnings), red #C94A3F (alerts). Spacing uses an 8px scale.
- * Text colors were picked for good contrast (body text on cream is above 7:1).
+ * Version 2.0 palette (interface only):
+ *   background #F8FAFC, text/headers #0B1D2A, main accent #2563EB (buttons, links, active tabs),
+ *   good results #22C55E, warning #EAB308, red #C94A3F kept for flagged items.
+ *
+ * The older variable NAMES are kept (--forest, --teal, --mint, --cream, --gold) because many
+ * rules use them; only their VALUES changed. New code should use the --accent / --good /
+ * --warn names below.
+ *
+ * DATA colors are NOT here and must not change: NDVI/NDMI/inspection map pixels come from the
+ * backend (render.py), and the chart, legend, photo-bar and region-map colors are fixed values
+ * (see "Data colors" further down, App.css, photocheck.css and RegionMap.jsx).
+ *
+ * Contrast (WCAG AA, checked with scripts/check_contrast.mjs): white on #2563EB is 5.2:1 and
+ * #0B1D2A on #F8FAFC is 16:1. #22C55E and #EAB308 are too light for text on white, so they are
+ * only used for borders, dots and backgrounds; text uses --good-ink and --gold-ink.
  */
 :root {
-  --dark: #0b2b2f;
-  --forest: #125c49;
-  --forest-hover: #0e4a3b;
-  --teal: #1c897d;
-  --mint: #74c7c3;
-  --cream: #f7f6ee;
-  --gold: #dda747;
+  /* Version 2.0 names */
+  --bg: #f8fafc;
+  --text: #0b1d2a;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-light: #93c5fd; /* accent for text on the dark background */
+  --good: #22c55e;
+  --good-ink: #166534;
+  --good-soft: #dcfce7;
+  --warn: #eab308;
+
+  /* Older names, now pointing at the new palette */
+  --dark: var(--text);
+  --forest: var(--accent);
+  --forest-hover: var(--accent-hover);
+  --teal: var(--accent-hover);
+  --mint: var(--accent-light);
+  --cream: var(--bg);
+  --gold: var(--warn);
   --red: #c94a3f;
 
-  --ink: #10292a;
-  --ink-muted: #4a605d;
+  --ink: #0b1d2a;
+  --ink-muted: #475569;
   --surface: #ffffff;
-  --line: #e2e0d3;
-  --line-strong: #c9c7b8;
-  --mint-soft: #e3f2f0;
-  --gold-soft: #fbf1dc;
-  --gold-ink: #7a5410;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --mint-soft: var(--accent-soft);
+  --gold-soft: #fef9c3;
+  --gold-ink: #713f12;
   --red-soft: #f8e5e2;
   --red-ink: #9c3128;
 
@@ -38,9 +64,9 @@
   --radius: 12px;
   --radius-sm: 8px;
   --radius-lg: 20px;
-  --shadow-sm: 0 1px 2px rgba(11, 43, 47, 0.06), 0 1px 3px rgba(11, 43, 47, 0.06);
-  --shadow: 0 4px 12px rgba(11, 43, 47, 0.08), 0 2px 4px rgba(11, 43, 47, 0.05);
-  --shadow-lg: 0 18px 48px rgba(11, 43, 47, 0.18), 0 4px 12px rgba(11, 43, 47, 0.08);
+  --shadow-sm: 0 1px 2px rgba(11, 29, 42, 0.06), 0 1px 3px rgba(11, 29, 42, 0.06);
+  --shadow: 0 4px 12px rgba(11, 29, 42, 0.08), 0 2px 4px rgba(11, 29, 42, 0.05);
+  --shadow-lg: 0 18px 48px rgba(11, 29, 42, 0.18), 0 4px 12px rgba(11, 29, 42, 0.08);
 
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -174,8 +200,8 @@ button.secondary:hover:not(:disabled),
   color: var(--dark);
 }
 .btn-gold:hover {
-  background: #e8b860;
-  border-color: #e8b860;
+  background: #facc15;
+  border-color: #facc15;
   color: var(--dark);
 }
 .btn-lg {
@@ -240,7 +266,7 @@ select {
 }
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(28, 137, 125, 0.45);
+  outline: 3px solid rgba(37, 99, 235, 0.45);
   outline-offset: 0;
   border-color: var(--teal);
 }
@@ -258,7 +284,7 @@ input[type='checkbox'] {
   font-size: 0.875rem;
 }
 .ok {
-  color: var(--forest);
+  color: var(--good-ink);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -427,9 +453,9 @@ details.panel {
   background: var(--red-soft);
 }
 .inspect-calm {
-  border-color: #c9e6e2;
-  border-left-color: var(--teal);
-  background: var(--mint-soft);
+  border-color: #bbf7d0;
+  border-left-color: var(--good);
+  background: var(--good-soft);
 }
 .inspect-unknown {
   border-left-color: var(--line-strong);
@@ -462,13 +488,14 @@ details.panel {
   font-variant-numeric: tabular-nums;
 }
 
-/* Legend + charts in the brand colors */
+/* Data colors (legend + chart). Fixed values on purpose: they must NOT follow the interface
+   palette, so a chart reads the same in every version. */
 .legend-bar {
   height: 12px;
   border-radius: 999px;
   border: none;
 }
-.ai-chart .actual { fill: var(--forest); }
+.ai-chart .actual { fill: #125c49; }
 .ai-chart .estimate line { stroke: #b7841f; }
 .ai-chart .estimate circle { stroke: #b7841f; }
 
@@ -497,7 +524,7 @@ details.panel {
 }
 .skeleton {
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, #ebe9dd 0%, #f6f5ee 50%, #ebe9dd 100%);
+  background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }

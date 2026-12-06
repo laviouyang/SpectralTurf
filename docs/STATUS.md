@@ -1,4 +1,48 @@
-# SpectralTurf AI — status report (2026-11-25)
+# TurfSage SI (was SpectralTurf AI) — status report
+
+## Version 2.0 (branch `v3`, started 2026-12-06) — newest first
+
+Version 2.0 is being built for the Presidential SI Challenge on a NEW local branch **`v3`**
+(made from `version-2` at `94ecafa`; the student asked for `v3`, not `v2`). Add-on only. Not
+merged and not pushed: the student decides when.
+
+### Part A — Rebrand to "TurfSage SI" (done 2026-12-06)
+- **Name:** "TurfSage SI" everywhere people see it: page titles, nav, homepage, About, How It
+  Works, Sources, login page, app top bar, panel titles, error messages, the backend's messages
+  (limits, assistant) and README. The assistant's system prompt says it is "TurfSage SI".
+- **Tagline:** "See turf problems before they spread." (homepage under the title, footer, page
+  title, meta description). **Version label** in the footer: "Version 2.0 — December 2026".
+  Both are constants in `frontend/src/SiteChrome.jsx` (`TAGLINE`, `VERSION_LABEL`).
+- **Colors (interface only):** background `#F8FAFC`, text/headers `#0B1D2A`, main accent `#2563EB`
+  (hover `#1D4ED8`), good results `#22C55E`, warning `#EAB308`, red `#C94A3F` kept for flags. All in
+  ONE place: the `:root` block of `frontend/src/theme.css`. The old variable names (`--forest`,
+  `--teal`, `--mint`, `--cream`, `--gold`) are kept and point at the new palette.
+- **Data colors NOT changed:** map pixels (backend `render.py`), legends, chart colors (the
+  measured-image dots were pinned to their old `#125c49`), photo percentage bars (pinned to the
+  old `#1c897d` / `#125c49`), the grass-region map.
+- **Contrast:** `frontend/scripts/check_contrast.mjs` checks 20 real text/background pairs against
+  WCAG AA (all pass; lowest is blue text on light blue, 4.75:1). `#22C55E` and `#EAB308` are too
+  light for text on white, so they are used only for borders, dots and backgrounds; text uses the
+  darker `--good-ink` `#166534` and `--gold-ink` `#713F12`. This is a calculation on the palette,
+  not a screen-by-screen audit.
+- **Logo:** new original SVG `frontend/public/logo.svg` (sage leaf + satellite orbit) in the nav,
+  footer, app top bar and browser tab. One path: `LOGO_SRC` in `Icons.jsx` (+ the icon line in
+  `index.html`). README "Changing the logo" explains how to swap it. The student's earlier logo is
+  still at `frontend/public/logo.png` (not deleted).
+- **Homepage:** new "What's New in Version 2.0" section (`WHATS_NEW` in `HomePage.jsx`); it lists
+  only what is really built and is updated after each part.
+- **Left with the old name on purpose** (renaming risks breaking things): the project folder and
+  GitHub repository `SpectralTurf`, `START_SPECTRALTURF.bat`, the database file `spectralturf.db`,
+  Render service names in `render.yaml`, browser storage keys, code names (`AskSpectralTurf.jsx`,
+  `askSpectralTurf`), code comments, the "about" text inside `turfRegions.json` /
+  `turf_regions.json`, and the older docs (`HANDOFF.md`, `PROJECT_SPEC.md`, `STAGE_10_*.md`,
+  `STAGE_11_*.md`, `DEPLOY_RENDER.md`), which are history.
+- Tests: two test files had the old name inside an expected message and were updated
+  (`test_assistant.py` label, `test_multipart.py` check title). No test logic changed.
+
+---
+
+# Older report (2026-11-25), kept as written. It uses the old name SpectralTurf AI.
 
 Written for another AI assistant to catch up. The full, detailed project log is `CLAUDE.md`
 (root); the original requirements are `docs/PROJECT_SPEC.md`. No secrets, keys, `.env` contents

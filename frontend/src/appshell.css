@@ -65,7 +65,7 @@
   font-size: 0.68rem;
   line-height: 1.2;
   text-align: right;
-  color: rgba(247, 246, 238, 0.75);
+  color: rgba(248, 250, 252, 0.8);
 }
 .topbar-search .attribution a {
   color: var(--mint);
@@ -554,7 +554,7 @@ button.analyze-only {
   align-items: center;
   justify-content: center;
   padding: var(--s2);
-  background: rgba(11, 43, 47, 0.45);
+  background: rgba(11, 29, 42, 0.5);
 }
 .modal-box {
   width: 100%;

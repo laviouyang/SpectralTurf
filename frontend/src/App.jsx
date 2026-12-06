@@ -314,9 +314,9 @@ export default function App() {
     <div className="app-shell" data-sheet={sheetOpen ? 'open' : 'closed'} data-panel={panelHidden ? 'hidden' : 'shown'}>
       {/* ---- Slim top bar: logo, place search, account ---- */}
       <header className="app-topbar">
-        <Link to="/" className="brand" aria-label="SpectralTurf AI home">
+        <Link to="/" className="brand" aria-label="TurfSage SI home">
           <Logo size={30} />
-          <span className="brand-name">SpectralTurf AI</span>
+          <span className="brand-name">TurfSage SI</span>
         </Link>
         {/* Version 2: the place search moved into the Analyze tab (student request). */}
         {!user ? (
@@ -407,7 +407,7 @@ export default function App() {
         )}
 
         {/* ---- Floating panel (desktop) / bottom sheet (phones) ---- */}
-        <aside className="float-panel" aria-label="SpectralTurf AI tools">
+        <aside className="float-panel" aria-label="TurfSage SI tools">
           <button
             type="button"
             className="sheet-handle"
@@ -817,7 +817,7 @@ export default function App() {
                 <Panel id="v2-photocheck" title="Photo AI Check" defaultOpen>
                   <PhotoCheck />
                 </Panel>
-                <Panel id="v2-ask" title="Ask SpectralTurf AI — Agent" defaultOpen>
+                <Panel id="v2-ask" title="Ask TurfSage SI — Agent" defaultOpen>
                   <FieldPicker
                     label="First, pick the field your questions are about"
                     value={askReady ? askField : ''}

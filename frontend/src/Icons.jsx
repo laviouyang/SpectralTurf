@@ -49,8 +49,13 @@ export function Icon({ name, size = 24, className = '' }) {
   );
 }
 
-// The SpectralTurf AI logo (2026-11-27, student's own logo: References/logo.jpg, cut to a circle
+// The TurfSage SI logo (2026-11-27, student's own logo: References/logo.jpg, cut to a circle
 // with a transparent outside -> public/logo.png; also the browser tab icon).
+// Version 2.0 (2026-12-06): the TurfSage SI logo is frontend/public/logo.svg (a sage leaf with a
+// satellite orbit). To swap in your own logo, replace that file; if your file has another name
+// or type (for example logo.png), change LOGO_SRC here and the "icon" line in index.html.
+// (The earlier logo is still at public/logo.png.)
+export const LOGO_SRC = '/logo.svg';
 export function Logo({ size = 32 }) {
-  return <img src="/logo.png" width={size} height={size} alt="" aria-hidden="true" className="logo-img" />;
+  return <img src={LOGO_SRC} width={size} height={size} alt="" aria-hidden="true" className="logo-img" />;
 }

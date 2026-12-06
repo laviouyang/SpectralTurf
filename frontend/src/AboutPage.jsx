@@ -26,7 +26,7 @@ export default function AboutPage() {
         <header className="about-hero">
           <div className="container">
             <p className="eyebrow">About</p>
-            <h1>About SpectralTurf AI, and What It Can&apos;t Do</h1>
+            <h1>About TurfSage SI, and What It Can&apos;t Do</h1>
           </div>
         </header>
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <section id="project">
               <h2>The Project</h2>
               <p>
-                SpectralTurf AI is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
+                TurfSage SI (called SpectralTurf AI before Version 2.0) is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
                 question: can free satellite images tell a grounds crew which part of a big grass field
                 to walk to first?
               </p>

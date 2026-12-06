@@ -1,4 +1,30 @@
-# SpectralTurf AI
+# TurfSage SI
+
+*See turf problems before they spread.*
+
+**Version 2.0 — December 2026.** This app was called **SpectralTurf AI** before Version 2.0. Only
+the name, logo and interface colors changed in the rebrand; the science and the data colors (NDVI /
+NDMI maps, inspection map, charts) are the same. Some internal names still say "SpectralTurf" on
+purpose, because renaming them could break things: the project folder, the GitHub repository,
+`START_SPECTRALTURF.bat`, the database file `spectralturf.db`, the Render service names in
+`render.yaml`, browser storage keys, and code names such as `AskSpectralTurf.jsx`.
+
+### Changing the logo
+
+The logo is ONE file: `frontend/public/logo.svg`. It is used in the top bar, the footer, the
+homepage and the browser tab. To use your own logo, replace that file with your own SVG of the
+same name. If your logo is a PNG or has another name, put it in `frontend/public/` and change two
+lines: `LOGO_SRC` in `frontend/src/Icons.jsx` and the `<link rel="icon" ...>` line in
+`frontend/index.html`. (The earlier logo is still there as `frontend/public/logo.png`.)
+
+### Changing the colors
+
+All interface colors are CSS variables at the top of `frontend/src/theme.css` (background `#F8FAFC`,
+text `#0B1D2A`, main accent `#2563EB`, good results `#22C55E`, warning `#EAB308`, red for flagged
+items). Data colors are separate and should not be changed. `node scripts/check_contrast.mjs` (in
+`frontend`) checks that the text colors are readable (WCAG AA).
+
+---
 
 **Find the parts of a sports field that may need a closer look, using real Sentinel-2 satellite data.**
 

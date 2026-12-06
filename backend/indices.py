@@ -1,5 +1,5 @@
 """
-indices.py - The science math for SpectralTurf AI.
+indices.py - The science math for TurfSage SI.
 
 No internet here: just numbers in, numbers out. That makes it easy to test
 (see test_indices.py) and easy to explain.

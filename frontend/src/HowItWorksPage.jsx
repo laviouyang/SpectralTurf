@@ -11,10 +11,10 @@ import { SiteFooter, SiteNav } from './SiteChrome.jsx';
 
 const STEPS = [
   { icon: 'draw', title: 'Draw Your Field', text: 'Search a park or school and outline the turf on the map. A field can be several shapes (for fields with walkways between them), and you can cut out dirt infields and tracks.' },
-  { icon: 'satellite', title: 'Satellite + AI Analysis', text: 'SpectralTurf AI downloads the least-cloudy Sentinel-2 image, removes clouds and shadows, and compares greenness and leaf moisture with what the AI expected from recent weather.' },
+  { icon: 'satellite', title: 'Satellite + AI Analysis', text: 'TurfSage SI downloads the least-cloudy Sentinel-2 image, removes clouds and shadows, and compares greenness and leaf moisture with what the AI expected from recent weather.' },
   { icon: 'target', title: 'Inspect the Right Spots First', text: 'The map highlights the areas that may warrant a closer look, so the grounds crew walks to those spots first and sees for themselves.' },
   { icon: 'camera', title: 'Check a Photo on the Spot', text: 'Take a photo of the patch. The Photo AI says which of 6 categories it looks most like: a preliminary analysis for a turf expert to confirm.' },
-  { icon: 'chat', title: 'Ask the AI Agent and Explore', text: 'Ask SpectralTurf AI anything about your fields: which one needs a visit first, how greenness changed since the last image, what a dry or hot spell might do, or what the Photo AI saw in a photo. It answers from your field’s real data, with dates.' },
+  { icon: 'chat', title: 'Ask the AI Agent and Explore', text: 'Ask TurfSage SI anything about your fields: which one needs a visit first, how greenness changed since the last image, what a dry or hot spell might do, or what the Photo AI saw in a photo. It answers from your field’s real data, with dates.' },
 ];
 
 const SECTIONS = [
