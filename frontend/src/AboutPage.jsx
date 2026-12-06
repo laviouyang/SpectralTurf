@@ -14,7 +14,7 @@ const SECTIONS = [
   ['project', 'The Project'],
   ['regions', 'Grass Regions'],
   ['limits', 'Limitations'],
-  ['privacy', 'Privacy'],
+  ['privacy', 'Safety & Privacy'],
 ];
 
 export default function AboutPage() {
@@ -82,13 +82,58 @@ export default function AboutPage() {
             </section>
 
             <section id="privacy">
-              <h2>Privacy</h2>
+              <h2>Safety &amp; Privacy</h2>
+              <p>In plain English, here is what TurfSage SI keeps, what it never keeps, and what you control.</p>
+
+              <h3>What Is Stored</h3>
+              <ul>
+                <li><strong>A username.</strong> No email address, real name or phone number is asked for or stored.</li>
+                <li><strong>Your password, only as a scrypt hash.</strong> The password itself is never stored, so nobody (including us) can read it. Because there is no email, a forgotten password can&apos;t be reset.</li>
+                <li><strong>Your saved fields and analyses:</strong> the outline you drew, the areas you cut out, the name you typed, the dates and the result numbers. Only you can see them.</li>
+                <li><strong>Login sessions:</strong> only a SHA-256 hash of each session token, for up to 30 days.</li>
+                <li><strong>Usage counts</strong> on the public site (how many analyses, AI checks and questions per day), to enforce the limits below.</li>
+                <li>Satellite and weather downloads are cached without any link to an account.</li>
+              </ul>
+
+              <h3>What Is Never Stored</h3>
+              <ul>
+                <li><strong>Photos.</strong> A photo is checked on our server and then discarded. No file is written and nothing goes into the database (an automated test checks this). Its hidden GPS data is removed before it is checked.</li>
+                <li>Your questions to the AI agent and its answers are not saved by TurfSage SI.</li>
+                <li>Results of an analysis you did not save.</li>
+              </ul>
+
+              <h3>What Is Sent to Gemini</h3>
               <p>
-                Accounts need only a username and password (stored as scrypt hashes); saved fields are
-                visible only to their owner. Gemini gets questions and field numbers, never usernames,
-                field names, locations or photos. Photos are checked on our server, never stored, and
-                their hidden GPS data is removed first.
+                The AI agent&apos;s answers are written by Google Gemini. It receives <strong>your
+                question</strong> and <strong>field data</strong>: the numbers, dates and data-quality
+                notes for the field you picked. It never receives usernames, passwords, field names,
+                map coordinates or photos. Fields are called &ldquo;screen&rdquo; or
+                &ldquo;field-1&rdquo;. On Gemini&apos;s free tier, Google may use what is sent to
+                improve its products, so don&apos;t type personal details into a question.
               </p>
+
+              <h3>Limits That Protect the Site</h3>
+              <ul>
+                <li>5 wrong passwords for one username within 15 minutes locks that username for 15 minutes.</li>
+                <li>Per day for each logged-in user: 30 new satellite analyses, 200 AI checks, 40 questions to the AI agent and 50 photo checks. Visitors and the whole site have their own daily limits.</li>
+                <li>At most 5 questions per minute, each at most 500 characters.</li>
+              </ul>
+              <p className="muted">These numbers are project choices. The daily limits apply on the public website, not when the app runs on your own computer.</p>
+
+              <h3>Checks on the AI</h3>
+              <ul>
+                <li><strong>Every AI answer is checked</strong> before you see it: each number and date must come from your field&apos;s real data. An answer with an unsupported number is not shown.</li>
+                <li><strong>No watering orders.</strong> Answers with watering amounts or schedules are blocked, and so are claims about the cause of a problem and specific disease or pest names.</li>
+                <li><strong>A flag is a reason to inspect, not a diagnosis.</strong> &ldquo;May warrant inspection&rdquo; means &ldquo;go and look&rdquo;. Photo AI results are preliminary and should be confirmed by a turf expert.</li>
+                <li>Forecasts come with a likely range and its measured accuracy, so you can see how sure the AI is.</li>
+              </ul>
+
+              <h3>Your Controls</h3>
+              <ul>
+                <li><strong>Download My Data:</strong> in the app, open the account menu (top right) and click Download My Data. You get one JSON file with your username, the date the account was made, and every saved field and analysis.</li>
+                <li><strong>Delete My Account:</strong> in the same menu, click Delete My Account, type your password and confirm. Your account, saved fields, saved analyses and login sessions are permanently deleted. This can&apos;t be undone.</li>
+                <li>You can also delete one saved field at a time in My Fields.</li>
+              </ul>
               <p>
                 The source code is on <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>.
               </p>

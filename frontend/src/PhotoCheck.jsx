@@ -117,6 +117,9 @@ export default function PhotoCheck() {
         </button>
       </div>
 
+      {/* Version 2.0 (2026-12-06): proved by backend/test_privacy.py (no file, no database row). */}
+      <p className="photo-privacy">🔒 Your photo is checked and then discarded — it is never saved.</p>
+
       {preview && <img className="photo-check-preview" src={preview} alt="The photo being checked" />}
       {busy && <p className="hint">Checking the photo…</p>}
       {error && <p className="problems">{error}</p>}

@@ -38,6 +38,7 @@ import { AccountMenu, EmptyState, ResultsSkeleton, Spinner } from './AppChrome.j
 import { Icon, Logo } from './Icons.jsx';
 import { Link, navigate } from './router.jsx';
 import Modal from './Modal.jsx';
+import PrivacyControls from './PrivacyControls.jsx'; // Version 2.0: download my data / delete my account
 import PhotoCheck, { AI_DISCLAIMER } from './PhotoCheck.jsx'; // Stage 11 (2026-11-26): "Check a photo"
 import { OUTSIDE_COLORADO_MESSAGE, isInColorado, polygonCenter } from './region.js';
 import { DATA as REGION_DATA, REGIONS, VALIDATED_REGION, regionById, regionOfPolygon, regionStatus } from './turfRegions.js';
@@ -117,6 +118,8 @@ export default function App() {
   // Layout only (UI redesign): which tab is shown, the account menu, and the panel/sheet.
   const [tab, setTab] = useState('analyze');
   const [accountOpen, setAccountOpen] = useState(() => window.location.hash === '#account');
+  // Version 2.0: a short message after the account was deleted (the account menu is gone by then).
+  const [accountNotice, setAccountNotice] = useState('');
   const [sheetOpen, setSheetOpen] = useState(false); // phones: bottom sheet pulled up?
   const [panelHidden, setPanelHidden] = useState(false); // desktop: panel tucked away?
   const panelScroll = useRef(null);
@@ -340,9 +343,26 @@ export default function App() {
             }}
             onDelete={handleDelete}
           />
+          {user && (
+            <PrivacyControls
+              user={user}
+              onDeleted={() => {
+                setUser(null);
+                setAccountOpen(false);
+                setAccountNotice('Your account and everything saved under it were permanently deleted.');
+              }}
+            />
+          )}
         </AccountMenu>
         )}
       </header>
+
+      {accountNotice && (
+        <p className="account-notice" role="status">
+          {accountNotice}{' '}
+          <button type="button" className="link-button" onClick={() => setAccountNotice('')}>OK</button>
+        </p>
+      )}
 
       <div className="app-stage">
         <MapView

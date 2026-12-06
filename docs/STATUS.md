@@ -6,6 +6,37 @@ Version 2.0 is being built for the Presidential SI Challenge on a NEW local bran
 (made from `version-2` at `94ecafa`; the student asked for `v3`, not `v2`). Add-on only. Not
 merged and not pushed: the student decides when.
 
+### Part C — Safety & privacy (done 2026-12-06)
+- **Delete My Account:** `POST /api/account/delete` with the password typed again. Wrong password
+  -> 403 and nothing is deleted. Right password -> the user row, all of their saved fields and
+  saved analyses and EVERY login session are removed in one database transaction; their usage
+  counters on the public site are removed too. On the public site, wrong passwords here count
+  toward the same lockout as the login page (5 wrong in 15 minutes -> 429). Button in the app's
+  account menu with a red confirmation box ("This can't be undone", password, tick box,
+  "Delete Forever").
+- **Download My Data:** `GET /api/account/export` -> one JSON file (`turfsage-si-my-data.json`)
+  with the username, the account's creation date, the number of active sessions, and every saved
+  field and analysis (outline, excluded areas, dates, result numbers). Never the password, its
+  hash, its salt or session tokens. Button in the same menu.
+- **Photos never stored:** proven by `backend/test_privacy.py` checks 23-30: classifying a photo
+  (website endpoint and the AI agent's photo path) opens no file for writing, creates or changes
+  no file in the photo-model folder, AI cache, database folder or temporary folder, and leaves the
+  accounts database byte-for-byte identical. On the public site only a per-day COUNT of photo
+  checks is kept. The line "Your photo is checked and then discarded — it is never saved." is
+  shown under the upload buttons.
+- **About page, "Safety & Privacy":** what is stored, what is never stored, what is sent to
+  Gemini, the limits, the checks on AI answers, and how to download or delete your data.
+- **One correction to the brief:** the brief said the app stores an email. It does not: accounts
+  are a **username** and a scrypt-hashed password, no email (a choice made in Stage 9 to keep the
+  least personal data). The About page says username. Also, Gemini receives the user's
+  **question text** as well as field data (never usernames, passwords, field names, coordinates
+  or photos); the page says that too.
+- **New files:** `backend/privacy.py`, `backend/test_privacy.py` (33 checks),
+  `frontend/src/PrivacyControls.jsx`. `accounts.py` was not changed.
+- **Not covered:** cached satellite/weather downloads (`backend/ai_cache/`) are not tied to an
+  account and are not deleted with it; server logs kept by the hosting company (Render) are outside
+  the app; there is no "undo" and no backup to restore a deleted account from.
+
 ### Part B — Prediction ranges, "how sure is the AI?" (done 2026-12-06)
 Full write-up: `docs/STAGE_12_RANGES.md`. Raw output: `ml/results_ranges.md`.
 - **Method:** split conformal. The 22 training fields were split by field (fixed seed) into 12

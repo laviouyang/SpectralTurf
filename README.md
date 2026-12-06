@@ -139,7 +139,8 @@ outline (a pixel is excluded if its center falls inside an excluded shape).
 
 ### Tests
 
-Added in Version 2.0: `python test_ranges.py` (in `backend`, prediction ranges) and
+Added in Version 2.0: `python test_privacy.py` (in `backend`: delete account, download data, photos
+never stored), `python test_ranges.py` (in `backend`, prediction ranges) and
 `node scripts/test_range_text.mjs` + `node scripts/check_contrast.mjs` (in `frontend`). How the
 ranges were measured: [docs/STAGE_12_RANGES.md](docs/STAGE_12_RANGES.md).
 
@@ -200,6 +201,14 @@ so only share it with people you trust, and press `Ctrl + C` in the tunnel windo
 Each start gives a new link.
 
 ### Accounts (optional)
+
+**Version 2.0, safety & privacy.** In the app's account menu (top right, when logged in):
+*Download My Data* saves one JSON file with everything stored about your account
+(`GET /api/account/export`), and *Delete My Account* permanently removes the account, its saved
+fields and analyses and every login session after you type your password again
+(`POST /api/account/delete`). Code: `backend/privacy.py`, `frontend/src/PrivacyControls.jsx`.
+Photos are never stored; `backend/test_privacy.py` checks that classifying one writes no file and
+no database row. The About page ("Safety & Privacy") lists what is and is not stored.
 
 Visitors can analyze without an account. A **free account** (username + password, no email)
 saves every analysis you run: the field outline, excluded areas, dates, satellite image date,

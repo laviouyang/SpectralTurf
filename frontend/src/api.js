@@ -111,6 +111,30 @@ export async function currentUser() {
   }
 }
 
+// ---- Version 2.0 Part C (2026-12-06): safety & privacy ----
+
+// "Download My Data": fetch everything stored about your account and save it as a JSON file.
+// Returns how many saved fields / analyses are in the file.
+export async function downloadMyData() {
+  const data = await request('/api/account/export');
+  const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'turfsage-si-my-data.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  return data.saved_count;
+}
+
+// "Delete My Account": needs the password again. On success the browser forgets its login too.
+export async function deleteAccount(password) {
+  const answer = await request('/api/account/delete', { method: 'POST', body: { password } });
+  setToken(null);
+  return answer;
+}
+
 // ---- Saved history ----
 
 export async function getHistory() {

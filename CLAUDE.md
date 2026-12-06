@@ -245,6 +245,20 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   chart band .ai-chart .band, "How sure is the AI?" note), MyFields, WhatIf. Tests
   backend/test_ranges.py 28/28, frontend/scripts/test_range_text.mjs 10/10. RE-RUN calibrate_ranges.py
   after train_v3.py (training drops range_80).
+- 2026-12-06 VERSION 2.0, PART C = SAFETY & PRIVACY (branch `v3`). NEW backend/privacy.py (accounts.py
+  unchanged): export_data (own rows only; never password hash/salt/tokens), delete_account (password
+  again via accounts.hash_password; one transaction: saved_analyses, sessions, users; then removes the
+  user's usage counters in usage_limits.db if that file exists). main.py (appended at the end):
+  GET /api/account/export (JSON, Content-Disposition attachment turfsage-si-my-data.json) and
+  POST /api/account/delete {password} -> 200 / 403 "Wrong password. Your account was NOT deleted." /
+  429 when locked (with limits on, wrong passwords here count toward the login lockout). Frontend
+  PrivacyControls.jsx in the account menu (Download My Data; Delete My Account = password + tick box +
+  "This can't be undone" + Delete Forever), api.js downloadMyData / deleteAccount, a notice after
+  deletion. PhotoCheck: "Your photo is checked and then discarded — it is never saved." About page
+  section "Safety & Privacy" (stored / never stored / sent to Gemini / limits / AI checks / controls).
+  THE APP STORES A USERNAME, NOT AN EMAIL (the student's brief said "email"; the page says the truth).
+  Tests backend/test_privacy.py 33/33 (throwaway DBs; real photo model; write-watcher + file listings
+  + database bytes prove a photo writes nothing).
 - Still to do: Stage 10 Step 11 (README update, slides, demo video); student approval of
   `version-2`; push of the renamed branch (ask first); real-phone test.
 - All tests passed on 2026-11-25 (version-2): test_indices, test_accounts 16, test_predict 58,
@@ -261,7 +275,7 @@ python test_ask_focus.py; python test_analyze_save.py; python test_save_field.py
 python test_ai_login.py; python test_regions.py   # version-2 only
 python test_field_list.py; python test_photo_classify.py   # added 2026-11-26
 python test_multipart.py   # added 2026-11-27 (run node scripts/test_field_shapes.mjs first if fieldShapes.js changed)
-python test_ranges.py   # added 2026-12-06 (Version 2.0, branch v3)
+python test_ranges.py; python test_privacy.py   # added 2026-12-06 (Version 2.0, branch v3)
 cd ..
 python ml/test_get_fields.py; python ml/test_get_ndvi_history.py; python ml/test_get_weather.py
 python ml/test_dataset_and_model.py; python ml/test_dataset_v3.py

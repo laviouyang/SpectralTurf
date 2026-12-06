@@ -15,6 +15,8 @@ Endpoints:
   POST /api/fields            -> Version 2: save a field to My Fields WITHOUT analyzing it (login)
   POST /api/photo/classify    -> Stage 11: "Check a photo" - which photo category it LOOKS MOST LIKE,
                                  not a diagnosis (login; photo_classifier.py; photo never stored)
+  GET  /api/account/export    -> Version 2.0: "Download my data" - everything stored about you, as JSON (login)
+  POST /api/account/delete    -> Version 2.0: "Delete my account" - needs the password again (login)
 
 Public-website safety limits (login lockout, daily caps) are at the end of this file
 (backend/limits.py); they are only on when deployed (Render) or with USAGE_LIMITS=on.
@@ -639,3 +641,48 @@ async def usage_limits(request: Request, call_next):
     if response.status_code < 400 or response.status_code >= 500:
         limits.record(kind, who)
     return response
+
+
+# ---------------------------------------------------------------------------
+# Version 2.0 Part C (2026-12-06): safety & privacy controls (backend/privacy.py). Added on;
+# nothing above changed.
+#   GET  /api/account/export  -> "Download my data": everything stored about the logged-in user
+#   POST /api/account/delete  -> "Delete my account": needs the password again; removes the user,
+#                                their saved fields / analyses and every login session
+# ---------------------------------------------------------------------------
+
+import privacy  # noqa: E402
+
+
+@app.get("/api/account/export")
+def export_my_data(user=Depends(required_user), db=Depends(get_db)):
+    """The logged-in user's own data as a JSON file to download."""
+    data = privacy.export_data(db, user["id"])
+    return JSONResponse(data, headers={
+        "Content-Disposition": f'attachment; filename="{privacy.EXPORT_FILE_NAME}"',
+        "Cache-Control": "no-store"})
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(..., max_length=1000, description="Your password again, to confirm")
+
+
+@app.post("/api/account/delete")
+def delete_my_account(body: DeleteAccountRequest, request: Request, user=Depends(required_user),
+                      db=Depends(get_db)):
+    """Permanently delete the logged-in user's account and everything saved under it.
+    A wrong password deletes nothing (403). On the public site, wrong passwords here count
+    toward the same lockout as wrong passwords on the login page."""
+    address = limits.client_address(request)
+    if limits.enabled():
+        message = limits.login_lock_message(user["username"], address)
+        if message:
+            raise HTTPException(status_code=429, detail=message)
+    try:
+        deleted = privacy.delete_account(db, user["id"], body.password)
+    except accounts.AccountError as e:
+        if limits.enabled():
+            limits.login_failed(user["username"], address)
+        raise HTTPException(status_code=403, detail=str(e))
+    return {"status": "deleted", "deleted": deleted,
+            "message": "Your account and everything saved under it were permanently deleted."}

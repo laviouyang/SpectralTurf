@@ -598,3 +598,75 @@ details.panel {
   color: var(--ink);
   font-size: 0.875rem;
 }
+
+/* Version 2.0 Part C (2026-12-06): safety & privacy controls in the account menu */
+.privacy-controls {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+}
+.privacy-controls h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.link-button.danger-link,
+button.link-button.danger-link {
+  color: var(--red-ink);
+}
+button.danger {
+  background: var(--red-ink);
+  border-color: var(--red-ink);
+  color: #fff;
+}
+button.danger:hover:not(:disabled) {
+  background: #7f261f;
+  border-color: #7f261f;
+}
+.delete-confirm {
+  margin-top: var(--s1);
+  padding: 12px var(--s2);
+  border: 1px solid #efc6c0;
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  font-size: 0.9rem;
+}
+.delete-confirm label {
+  display: block;
+  margin: var(--s1) 0;
+  font-weight: 600;
+}
+.delete-confirm input[type='password'] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.delete-confirm .check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-weight: 500;
+}
+.photo-privacy {
+  margin: 4px 0 var(--s1);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.account-notice {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1400;
+  max-width: calc(100vw - 32px);
+  padding: 10px var(--s2);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+}
+.account-notice .link-button,
+.account-notice button.link-button:hover:not(:disabled) {
+  color: var(--accent-light);
+}
