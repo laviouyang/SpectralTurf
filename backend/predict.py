@@ -49,6 +49,7 @@ import train  # noqa: E402,F401  (the model file refers to train.ChangeModel)
 import train_v3  # noqa: E402,F401  (version 3 model file refers to train_v3.ChangeModelV3)
 from build_dataset_v3 import MAX_DAYS_AHEAD, MIN_DAYS_AHEAD, pair_features  # noqa: E402
 from build_dataset import weather_features  # noqa: E402
+from ranges import make_range, range_sentence  # noqa: E402  (Stage 12: prediction ranges)
 from get_ndvi_history import (  # noqa: E402  (same science as the training data)
     EVALSCRIPT, MIN_CLEAR_FRACTION, STATISTICS_URL, rows_from_answer, ten_meters_in_degrees,
 )
@@ -151,6 +152,34 @@ def readable(names):
 def predict_one(bundle, features):
     X = np.array([[features[name] for name in bundle["features"]]])
     return float(bundle["model"].predict(X)[0])
+
+
+# ---- Stage 12 (Version 2.0, 2026-12-06): prediction ranges, "how sure is the AI?" ----
+# The model file carries "range_80" (made by ml/calibrate_ranges.py): the band half-width and
+# the coverage MEASURED on test data. Every forecast number below gets a [low, high] range next
+# to it. An older model file without "range_80" simply gives no range (nothing is made up).
+
+def likely_range(bundle, prediction):
+    """[low, high] around one prediction (prediction ± the measured band, clipped to valid
+    NDVI), or None if this model file has no measured range."""
+    info = bundle.get("range_80")
+    if not info:
+        return None
+    low, high = make_range(prediction, info["half_width"])
+    return [round(low, 3), round(high, 3)]
+
+
+def range_info(bundle):
+    """What the ranges mean, with the real measured coverage (shown under every range)."""
+    info = bundle.get("range_80")
+    if not info:
+        return None
+    test = info["test"]
+    return {"level": info["level"], "half_width": info["half_width"],
+            "coverage_2025": test["coverage_2025"],
+            "coverage_unseen_fields": test["coverage_unseen_fields"],
+            "sentence": range_sentence(info),
+            "source": "ml/results_ranges.md (split conformal; calibrated and tested on different fields)"}
 
 
 def risk_level(change, bundle):
@@ -412,7 +441,8 @@ def weather_check(geometry, exclusions, as_of):
     clear, weather = snap["clear"], snap["weather"]
     base.update({"weather_source": snap["weather_source"], "geometry_note": snap["geometry_note"],
                  "clear_dates_found": len(clear),
-                 "typical_error": bundle["typical_error"], "cutoff": bundle["weather_cutoff"]})
+                 "typical_error": bundle["typical_error"], "cutoff": bundle["weather_cutoff"],
+                 "range_info": range_info(bundle)})
     if len(clear) < 2:
         return {**base, "status": "insufficient_evidence",
                 "message": f"Insufficient evidence: fewer than 2 clear satellite images in the "
@@ -447,6 +477,7 @@ def weather_check(geometry, exclusions, as_of):
         explains = difference >= -bundle["weather_cutoff"]
         result["check"] = {
             "status": "ok", "expected_ndvi": round(expected, 3), "difference": round(difference, 3),
+            "expected_range": likely_range(bundle, expected),
             "weather_explains": explains,
             "message": ("Weather explains this." if explains else
                         "Weather does NOT explain this — inspect irrigation first."),
@@ -472,7 +503,7 @@ def weather_check(geometry, exclusions, as_of):
         predicted = predict_one(bundle, inputs)
         change = predicted - latest["ndvi_mean"]
         risk.update(level=risk_level(change, bundle), predicted_ndvi=round(predicted, 3),
-                    predicted_change=round(change, 3))
+                    predicted_change=round(change, 3), predicted_range=likely_range(bundle, predicted))
     risk["normal_next_7_days"] = normal_summary(bundle, as_of + timedelta(days=1), DAYS_AHEAD)
     result["risk_next_week"] = risk
     result["cloudy_estimate"] = cloudy_estimate(bundle, clear, weather, as_of)
@@ -512,7 +543,9 @@ def cloudy_estimate(bundle, clear, weather, as_of):
         return {**out, "status": "outside_training", "outside": unusual,
                 "message": f"No AI estimate: outside what the AI saw in training ({readable(unusual)}). "
                            f"It only predicts {MIN_DAYS_AHEAD}-{MAX_DAYS_AHEAD} days after a clear image."}
-    return {**out, "status": "ok", "estimated_ndvi": round(predict_one(bundle, inputs), 3)}
+    estimate = predict_one(bundle, inputs)
+    return {**out, "status": "ok", "estimated_ndvi": round(estimate, 3),
+            "estimated_range": likely_range(bundle, estimate)}
 
 
 def expected_series(bundle, clear, weather):
@@ -528,7 +561,9 @@ def expected_series(bundle, clear, weather):
         inputs = inputs_from(bundle, clear, start_index, date.fromisoformat(clear[j]["date"]), weather)
         if inputs is None or outside_training(bundle, inputs):
             continue
-        series.append({"date": clear[j]["date"], "expected_ndvi": round(predict_one(bundle, inputs), 3)})
+        expected = predict_one(bundle, inputs)
+        series.append({"date": clear[j]["date"], "expected_ndvi": round(expected, 3),
+                       "expected_range": likely_range(bundle, expected)})
     return series
 
 
@@ -777,6 +812,7 @@ def what_if(geometry, exclusions, as_of, scenario):
     change = predicted - latest["ndvi_mean"]
     slope, intercept, r2 = et0_from_temperature()
     return {**result, "status": "ok", "predicted_ndvi": round(predicted, 3),
+            "predicted_range": likely_range(bundle, predicted), "range_info": range_info(bundle),
             "predicted_change": round(change, 3), "risk_level": risk_level(change, bundle),
             "et0_per_day_mm": round(max(0.0, slope * scenario["avg_high_c"] + intercept), 2),
             "et0_note": (f"Water demand (ET0) estimated from the high temperature: "

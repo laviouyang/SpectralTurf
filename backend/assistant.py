@@ -112,7 +112,11 @@ Rules (always follow them):
    estimate NDVI or any other number from a photo.
 12. If a tool result has "grass_region", mention the field's region (number and name) once, and say
    whether TurfSage SI is validated there. If it is not validated, say the baseline, color cutoff
-   and AI model were made from Denver-area fields, so those results may not be accurate there."""
+   and AI model were made from Denver-area fields, so those results may not be accurate there.
+13. Ranges: when a tool result gives a "likely range" [low, high] next to an AI estimate or forecast,
+   say the range with the number (for example "expected 0.69, likely 0.63 to 0.75"), copied exactly
+   from the tool. You may say how often the real value landed in the range ONLY with the measured
+   numbers in "likely_range_meaning". A range is still an AI estimate, never a measurement."""
 
 
 class AssistantError(Exception):
@@ -368,11 +372,13 @@ def check_facts(check):
                               "expected_for_image_date": check.get("last_image_date"),
                               "predicted_from_image_date": check.get("previous_image_date"),
                               "expected_ndvi": c.get("expected_ndvi"),
+                              "expected_likely_range": c.get("expected_range"),
                               "observed_minus_expected": c.get("difference"),
                               "weather_explains": c.get("weather_explains"), "message": c.get("message")}
         risk = check.get("risk_next_week") or {}
         out["forecast"] = {"kind": "forecast", "target_date": risk.get("target_date"),
                            "risk_level": risk.get("level"), "predicted_ndvi": risk.get("predicted_ndvi"),
+                           "predicted_likely_range": risk.get("predicted_range"),
                            "predicted_change": risk.get("predicted_change"), "message": risk.get("message"),
                            "weather_next_7_days": risk.get("weather_next_7_days"),
                            "normal_weather_next_7_days": risk.get("normal_next_7_days"),
@@ -382,9 +388,19 @@ def check_facts(check):
     cloudy = check.get("cloudy_estimate")
     if cloudy:
         out["cloudy_day_estimate"] = {"kind": "AI estimate, not a measurement", **{
-            k: cloudy.get(k) for k in ("status", "estimate_date", "estimated_ndvi", "typical_error",
+            k: cloudy.get(k) for k in ("status", "estimate_date", "estimated_ndvi", "estimated_range",
+                                       "typical_error",
                                        "last_clear_date", "last_clear_ndvi", "days_without_clear_image",
                                        "message")}}
+    # Stage 12 (2026-12-06): what the "likely range" numbers mean, with the measured coverage.
+    info = check.get("range_info")
+    if info:
+        out["likely_range_meaning"] = {
+            "what": "each [low, high] 'likely range' is the AI estimate plus or minus the band",
+            "band_half_width": info["half_width"], "aims_for": info["level"],
+            "measured_coverage_2025": info["coverage_2025"],
+            "measured_coverage_unseen_fields": info["coverage_unseen_fields"],
+            "sentence": info["sentence"]}
     return {k: v for k, v in out.items() if v is not None}
 
 

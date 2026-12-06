@@ -118,6 +118,13 @@ export default function HowItWorksPage() {
                 typical error), estimates cloudy days (labeled as an estimate), and the What-If Simulator only allows
                 weather inside what it saw in training.
               </p>
+              <p>
+                <strong>How sure is it?</strong> Every forecast comes with a likely range: the
+                prediction ± 0.09 NDVI. That band is the 80th-percentile error on 12 fields the
+                model never saw. On 10 other fields it was tested on, the real value landed inside
+                the range 82% of the time for 2025 images and 81% of the time for fields the AI never
+                saw (coverage per field ran from 69% to 93%, so it is an average, not a promise).
+              </p>
             </section>
 
             <section id="photo-ai">

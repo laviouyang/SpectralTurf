@@ -13,6 +13,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { weatherCheck } from './api.js';
+// Stage 12 (2026-12-06): the AI's "likely range" next to every forecast number + chart band.
+import { bandPoints, likelyText } from './rangeText.js';
 
 const today = () => new Date().toLocaleDateString('en-CA');
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
@@ -30,6 +32,7 @@ function CloudyEstimate({ estimate }) {
         <p>
           AI-estimated NDVI on {estimate.estimate_date}:{' '}
           <strong>{estimate.estimated_ndvi.toFixed(3)} ± {estimate.typical_error.toFixed(2)}</strong>
+          {likelyText(estimate.estimated_range) && <> ({likelyText(estimate.estimated_range)})</>}
           <br />
           <span className="muted">
             ± {estimate.typical_error.toFixed(2)} is the model&apos;s typical (average) error when
@@ -50,7 +53,8 @@ function Chart({ images, expected, estimate }) {
   if (estimate?.status === 'ok') points.push(estimate.estimate_date);
   const times = points.map((d) => Date.parse(d));
   const t0 = Math.min(...times), t1 = Math.max(...times);
-  const values = [...images.map((p) => p.ndvi), ...expected.map((p) => p.expected_ndvi)];
+  const values = [...images.map((p) => p.ndvi), ...expected.map((p) => p.expected_ndvi),
+    ...expected.flatMap((p) => p.expected_range || [])];  // make room for the shaded range
   if (estimate?.status === 'ok') {
     values.push(estimate.estimated_ndvi - estimate.typical_error, estimate.estimated_ndvi + estimate.typical_error);
   }
@@ -65,6 +69,7 @@ function Chart({ images, expected, estimate }) {
         <text x={2} y={y(v0) + 4} className="tick">{v0.toFixed(2)}</text>
         <text x={pad} y={H - 4} className="tick">{images[0].date.slice(5)}</text>
         <text x={W - 40} y={H - 4} className="tick">{points.sort().at(-1).slice(5)}</text>
+        {bandPoints(expected, x, y) && <polygon className="band" points={bandPoints(expected, x, y)} />}
         {expected.length > 1 && (
           <polyline className="expected" points={expected.map((p) => `${x(p.date)},${y(p.expected_ndvi)}`).join(' ')} />
         )}
@@ -80,7 +85,7 @@ function Chart({ images, expected, estimate }) {
       </svg>
       <figcaption className="muted">
         Dots: measured NDVI on clear days. Dashed: what the AI expected from an image 7–20 days
-        earlier.{estimate?.status === 'ok' && ' Hollow circle: AI estimate (not a measurement) ± typical error.'}
+        earlier.{bandPoints(expected, x, y) && ' Shaded: the likely range around what the AI expected.'}{estimate?.status === 'ok' && ' Hollow circle: AI estimate (not a measurement) ± typical error.'}
       </figcaption>
     </figure>
   );
@@ -148,7 +153,11 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
           <div className={`inspect-card ${check.status === 'ok' && !check.weather_explains ? 'inspect-flag' : 'inspect-calm'}`}>
             <p>
               Latest clear image: <strong>{answer.last_image_date}</strong>, NDVI {answer.actual_ndvi.toFixed(3)}
-              {check.status === 'ok' && <> (AI expected {check.expected_ndvi.toFixed(3)}, {signed(check.difference)})</>}
+              {check.status === 'ok' && (
+                <> (AI expected {check.expected_ndvi.toFixed(3)}
+                  {likelyText(check.expected_range) && <>, {likelyText(check.expected_range)}</>}; the image is{' '}
+                  {signed(check.difference)} from expected)</>
+              )}
             </p>
             <p><strong>{check.message}</strong></p>
           </div>
@@ -157,6 +166,9 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
           <p>
             Next-week risk (to {risk.target_date}): <strong>{risk.level}</strong>
             {risk.predicted_change !== undefined && <> — AI expects {signed(risk.predicted_change)} NDVI</>}
+            {risk.predicted_ndvi !== undefined && likelyText(risk.predicted_range) && (
+              <> (NDVI {risk.predicted_ndvi.toFixed(2)}, {likelyText(risk.predicted_range)})</>
+            )}
             {risk.level === 'Unknown' && <> — {risk.message}</>}
             <br />
             <span className="muted">
@@ -166,6 +178,7 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
             </span>
           </p>
           {answer.geometry_note && <p className="muted">{answer.geometry_note}</p>}
+          {answer.range_info && <p className="range-note"><strong>How sure is the AI?</strong> {answer.range_info.sentence}</p>}
           <p className="muted">
             Risk: High = expected drop at least 2× the AI&apos;s typical error, Medium = at least 1×
             (project choices). A prioritization signal, not a diagnosis or watering advice.{' '}

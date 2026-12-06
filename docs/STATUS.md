@@ -6,6 +6,25 @@ Version 2.0 is being built for the Presidential SI Challenge on a NEW local bran
 (made from `version-2` at `94ecafa`; the student asked for `v3`, not `v2`). Add-on only. Not
 merged and not pushed: the student decides when.
 
+### Part B — Prediction ranges, "how sure is the AI?" (done 2026-12-06)
+Full write-up: `docs/STAGE_12_RANGES.md`. Raw output: `ml/results_ranges.md`.
+- **Method:** split conformal. The 22 training fields were split by field (fixed seed) into 12
+  calibration fields and 10 test fields. Band = 80th percentile of the absolute errors on the
+  calibration fields (predictions from models that never saw the field) = **±0.0927 NDVI**.
+  Saved in the model file as `range_80`. The model itself was not retrained.
+- **Measured on the test fields only:** coverage **82.5%** on 2025 images (2,576 rows) and
+  **81.4%** on fields the AI never saw (17,219 rows); average band width 0.185. Per test field it
+  ran from 69.2% to 93.3% (4 of 10 fields below 75%), which the doc and the How It Works page say.
+- **Shown:** AI Weather Check (expected value, next-week forecast, cloudy-day estimate), a shaded
+  band in the chart, My Fields, What-If Simulator, plus a "How sure is the AI?" line built from the
+  stored coverage numbers. The AI agent's tool returns the ranges; invented range or coverage
+  numbers are still blocked.
+- **New files:** `ml/ranges.py`, `ml/calibrate_ranges.py`, `ml/results_ranges.md`,
+  `backend/test_ranges.py` (28 checks), `frontend/src/rangeText.js`,
+  `frontend/scripts/test_range_text.mjs` (10 checks), `docs/STAGE_12_RANGES.md`.
+- **Careful:** running `ml/train_v3.py` writes a new model file without `range_80`; run
+  `ml/calibrate_ranges.py` after it.
+
 ### Part A — Rebrand to "TurfSage SI" (done 2026-12-06)
 - **Name:** "TurfSage SI" everywhere people see it: page titles, nav, homepage, About, How It
   Works, Sources, login page, app top bar, panel titles, error messages, the backend's messages

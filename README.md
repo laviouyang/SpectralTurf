@@ -139,6 +139,10 @@ outline (a pixel is excluded if its center falls inside an excluded shape).
 
 ### Tests
 
+Added in Version 2.0: `python test_ranges.py` (in `backend`, prediction ranges) and
+`node scripts/test_range_text.mjs` + `node scripts/check_contrast.mjs` (in `frontend`). How the
+ranges were measured: [docs/STAGE_12_RANGES.md](docs/STAGE_12_RANGES.md).
+
 ```powershell
 cd backend
 python test_indices.py

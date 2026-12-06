@@ -12,6 +12,9 @@ import { rankMyFields } from './api.js';
 
 // Today's date as YYYY-MM-DD in the user's own time zone.
 const today = () => new Date().toLocaleDateString('en-CA');
+// Stage 12 (2026-12-06): likely range next to the AI's expected value.
+import { likelyText } from './rangeText.js';
+
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
 
 function weatherText(w) {
@@ -41,7 +44,9 @@ function RankedField({ entry, onShow }) {
             Latest clear satellite image: <strong>{result.last_image_date}</strong>, field NDVI{' '}
             {result.actual_ndvi.toFixed(3)}
             {check.status === 'ok' && (
-              <> (AI expected {check.expected_ndvi.toFixed(3)}, {signed(check.difference)})</>
+              <> (AI expected {check.expected_ndvi.toFixed(3)}
+                {likelyText(check.expected_range) && <>, {likelyText(check.expected_range)}</>}; the image is{' '}
+                {signed(check.difference)} from expected)</>
             )}
           </p>
           <p>
@@ -50,6 +55,9 @@ function RankedField({ entry, onShow }) {
           <p>
             Next-week risk (to {risk.target_date}): <strong>{risk.level}</strong>
             {risk.predicted_change !== undefined && <> — AI expects {signed(risk.predicted_change)} NDVI</>}
+            {risk.predicted_ndvi !== undefined && likelyText(risk.predicted_range) && (
+              <> (NDVI {risk.predicted_ndvi.toFixed(2)}, {likelyText(risk.predicted_range)})</>
+            )}
             {risk.level === 'Unknown' && <> — {risk.message}</>}
             <br />
             <span className="muted">Next 7 days: {weatherText(risk.weather_next_7_days)}.</span>

@@ -88,6 +88,8 @@ const FEATURES = [
 // "What's New in Version 2.0" (2026-12-06). Only list what is really built: update this list
 // when a part is finished.
 const WHATS_NEW = [
+  // Numbers from ml/results_ranges.md (docs/STAGE_12_RANGES.md).
+  { icon: 'chart', title: 'Prediction Ranges', text: 'Every AI forecast now shows how sure it is: “expected 0.69, likely 0.60–0.78”. In tests on data the AI never saw, the real value landed inside the range 82% of the time on 2025 images and 81% on fields it never saw.' },
   { icon: 'eye', title: 'New Name and Design', text: 'SpectralTurf AI is now TurfSage SI, with a new logo and a cleaner blue-and-green look. The map and chart colors for the data did not change.' },
 ];
 

@@ -230,6 +230,21 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   palette. frontend/scripts/check_contrast.mjs (WCAG AA on 20 pairs, all pass). Homepage section
   "What's New in Version 2.0" (WHATS_NEW in HomePage.jsx: only list what is built). Checked in Chrome
   (5175, no backend): homepage, footer, app top bar.
+- 2026-12-06 VERSION 2.0, PART B = STAGE 12 PREDICTION RANGES (branch `v3`; docs/STAGE_12_RANGES.md).
+  Split conformal. ml/ranges.py (math), ml/calibrate_ranges.py (RUN ONCE; does not retrain; adds
+  "range_80" to ml/model/ndvi_model_v3.joblib; writes ml/results_ranges.md). 22 fields split BY FIELD,
+  seed 2026: 12 calibration (21,123 rows) / 10 test (17,219). Band = 80th pct of |error| of unseen-field
+  predictions on calibration fields = 0.0927. TEST: 2025 (model 2019-2023) 82.5% (2,576 rows); unseen
+  fields 81.4%; per test field 69.2%-93.3% (4 of 10 below 75%); by days ahead 84.7 / 81.2 / 79.2%.
+  NOT tuned on test. predict.py: likely_range + range_info -> check.expected_range,
+  risk_next_week.predicted_range, cloudy_estimate.estimated_range, expected_series[].expected_range,
+  what_if predicted_range, range_info.sentence (built from the stored coverage). No range_80 in the
+  file -> no range. assistant.check_facts returns the ranges + likely_range_meaning; prompt rule 13;
+  the number check needed no change (range numbers are in the tool result; tests prove invented ones
+  are still blocked). Frontend rangeText.js (likelyText, bandPoints) in AIWeatherCheck (text, shaded
+  chart band .ai-chart .band, "How sure is the AI?" note), MyFields, WhatIf. Tests
+  backend/test_ranges.py 28/28, frontend/scripts/test_range_text.mjs 10/10. RE-RUN calibrate_ranges.py
+  after train_v3.py (training drops range_80).
 - Still to do: Stage 10 Step 11 (README update, slides, demo video); student approval of
   `version-2`; push of the renamed branch (ask first); real-phone test.
 - All tests passed on 2026-11-25 (version-2): test_indices, test_accounts 16, test_predict 58,
@@ -246,10 +261,12 @@ python test_ask_focus.py; python test_analyze_save.py; python test_save_field.py
 python test_ai_login.py; python test_regions.py   # version-2 only
 python test_field_list.py; python test_photo_classify.py   # added 2026-11-26
 python test_multipart.py   # added 2026-11-27 (run node scripts/test_field_shapes.mjs first if fieldShapes.js changed)
+python test_ranges.py   # added 2026-12-06 (Version 2.0, branch v3)
 cd ..
 python ml/test_get_fields.py; python ml/test_get_ndvi_history.py; python ml/test_get_weather.py
 python ml/test_dataset_and_model.py; python ml/test_dataset_v3.py
 cd frontend; node scripts/test_field_picker.mjs; node scripts/test_field_shapes.mjs; npm.cmd run build
+node scripts/test_range_text.mjs; node scripts/check_contrast.mjs   # Version 2.0 (branch v3)
 ```
 (Git Bash: set PYTHONIOENCODING=utf-8 first, or printing can crash on this PC's GBK encoding.)
 

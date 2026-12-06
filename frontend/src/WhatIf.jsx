@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from 'react';
 import { getWhatIfLimits, runWhatIf } from './api.js';
 
 const today = () => new Date().toLocaleDateString('en-CA');
+// Stage 12 (2026-12-06): likely range next to the scenario estimate.
+import { likelyText } from './rangeText.js';
+
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
 const WAIT_MS = 600; // wait until the slider stops moving before asking the backend
 
@@ -32,7 +35,8 @@ function Estimate({ name, result }) {
         Starts from NDVI {result.start_ndvi.toFixed(3)} (clear image {result.last_image_date}).
         <br />
         Estimated NDVI on {result.target_date}: <strong>{result.predicted_ndvi.toFixed(3)}</strong> (
-        {signed(result.predicted_change)}). Risk: <strong>{result.risk_level}</strong>
+        {signed(result.predicted_change)}{likelyText(result.predicted_range) && <>; {likelyText(result.predicted_range)}</>}).
+        Risk: <strong>{result.risk_level}</strong>
       </p>
       {result.geometry_note && <p className="muted">{result.geometry_note}</p>}
     </li>
@@ -102,6 +106,8 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
   const days = limits.days;
   const allDry = dryDays >= days;
   const et0Note = answer?.current_field?.et0_note || answer?.my_fields?.find((e) => e.result.et0_note)?.result.et0_note;
+  // Stage 12: what the likely range means (same text for every field, so it is shown once).
+  const rangeInfo = answer?.current_field?.range_info || answer?.my_fields?.find((e) => e.result.range_info)?.result.range_info;
 
   return (
     <div className="what-if">
@@ -183,6 +189,7 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
           {answer.my_fields && answer.my_fields.length === 0 && (
             <p className="muted">You have no saved fields yet.</p>
           )}
+          {rangeInfo && <p className="range-note"><strong>How sure is the AI?</strong> {rangeInfo.sentence}</p>}
           <p className="muted">{answer.pattern_note}</p>
           {et0Note && <p className="muted">{et0Note}</p>}
           <p className="muted">
